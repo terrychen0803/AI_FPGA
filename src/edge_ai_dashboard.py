@@ -480,7 +480,7 @@ class Dashboard:
         threading.Thread(target=work, daemon=True).start()
 
     def initialize(self, _):
-        self.run(lambda: self.api('/api/init', {}, 60), 'Initializing hardware · RF off · up to 45 s')
+        self.run(lambda: self.api('/api/init', {}, 420), 'Initializing hardware · RF off')
 
     def start(self, _):
         self.follow.value = True
@@ -488,12 +488,12 @@ class Dashboard:
 
         def call():
             if not self.api('/api/status').get('hardware_ready'):
-                ready = self.api('/api/init', {}, 60)
+                ready = self.api('/api/init', {}, 420)
                 if not ready.get('hardware_ready'):
                     raise RuntimeError(ready.get('message', 'Hardware initialization failed'))
                 self.pending = 'Starting'
             self.api('/api/start', body)
-        self.run(call, 'Starting' if self.state.get('hardware_ready') else 'Initializing hardware first · RF off · up to 45 s')
+        self.run(call, 'Starting' if self.state.get('hardware_ready') else 'Initializing hardware first · RF off')
 
     def stop(self, _):
         self.stopping = self.state.get('job')
@@ -573,7 +573,8 @@ class Dashboard:
         status, total = s['status'], s.get('count') or self.count.value
         frames = [] if self.pending and status != 'rf' else s.get('frames', [])
         done, ok = len(frames), sum(f['success'] for f in frames)
-        phase = self.pending or {'checking': 'Checking FPGA and RF', 'inference': 'Running YOLO26', 'preflight': 'Preparing OFDM records',
+        # Initialization reports its own steps, such as loading the FPGA after a reboot.
+        phase = (f"{esc(s['message'])} · RF off" if status == 'initializing' else self.pending) or {'checking': 'Checking FPGA and RF', 'inference': 'Running YOLO26', 'preflight': 'Preparing OFDM records',
                                  'processing': 'Verifying CRC, EVM and BER', 'offline': s['message'], 'idle': 'Ready · press Start Live' if s.get('hardware_ready') else 'Ready · Start Live initializes the hardware first',
                                  'initializing': 'Initializing hardware · RF off'}.get(status)
         if phase is None:

@@ -126,8 +126,13 @@ class Resident:
             raise RuntimeError(result.get('error', 'DPU inference failed'))
 
     def check_active(self):
+        # PYNQ's record can still name this image early after a reboot, when the FPGA is empty.
+        # Reading registers then could hang the board, so require proof from the current boot.
+        receipt = Path('/run/lab7-verified-overlay')
+        if not receipt.exists() or receipt.read_text() != str(self.bit.resolve()):
+            raise RuntimeError('Expected coexist overlay is not active')
         from pynq import PL
-        if Path(PL.bitfile_name).resolve() != self.bit.resolve():
+        if not PL.bitfile_name or Path(PL.bitfile_name).resolve() != self.bit.resolve():
             raise RuntimeError('Expected coexist overlay is not active')
         if (RUNTIME / 'LOAD_ATTEMPT_PENDING.json').exists():
             raise RuntimeError('Unconfirmed prior FPGA load')

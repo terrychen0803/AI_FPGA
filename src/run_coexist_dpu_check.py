@@ -106,6 +106,7 @@ def main():
     args.out.mkdir(parents=True, exist_ok=False)
     lock = open("/tmp/lab7-sd.lock", "w")
     fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
+    Path("/run/lab7-verified-overlay").unlink(missing_ok=True)
     system_files = [Path("/etc/vart.conf"), Path("/usr/lib/dpu.xclbin")]
     before = {str(path): sha(path) if path.exists() else None for path in system_files}
     env = dict(os.environ, BOARD="RFSoC4x2", XILINX_XRT="/usr")
@@ -225,6 +226,8 @@ print(json.dumps({{"active_bitfile":str(active),"rfdc_ip":name,"dac_power_up_sta
         raise inference_error
     if not report["passed"]:
         raise RuntimeError("DAC-off coexist compatibility gate failed; evidence retained")
+    # /run is emptied by a reboot, so this proves the image was verified in the current boot.
+    Path("/run/lab7-verified-overlay").write_text(str(bit_path.resolve()))
 
 
 if __name__ == "__main__":

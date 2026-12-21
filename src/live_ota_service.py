@@ -25,7 +25,7 @@ PYNQ = '/usr/local/share/pynq-venv/bin/python'
 IMAGES = ['bus.jpg', *(f'traffic_{i:02d}.jpg' for i in range(1, 6))]
 SSH = ['ssh', '-o', 'BatchMode=yes', '-o', 'ConnectTimeout=8', HOST]
 # Reuse one connection for the short per-job commands and file copies.
-MUX = ['-o', 'ControlMaster=auto', '-o', 'ControlPersist=600',
+MUX = ['-o', 'ServerAliveInterval=5', '-o', 'ServerAliveCountMax=3', '-o', 'ControlMaster=auto', '-o', 'ControlPersist=600',
        '-o', f'ControlPath=/run/user/{os.getuid()}/rfsoc-live-%C']
 LOCK = threading.Lock()
 STATE = {'status': 'idle', 'message': 'Ready for live inference'}
@@ -58,7 +58,7 @@ def json_file(path):
 class BoardWorker:
     def __init__(self):
         args = ['sudo', '-n', 'env', 'BOARD=RFSoC4x2', 'XILINX_XRT=/usr',
-                'RFSOC_LIVE_RUNTIME=' + os.environ.get('RFSOC_LIVE_RUNTIME', 'coexist_vitis2024_2_csa_lpd_irqfix'),
+                'RFSOC_LIVE_RUNTIME=' + runtime_name(),
                 PYNQ, REMOTE + '/src/run_live_ota_board.py']
         self.process = subprocess.Popen(
             SSH[:-1] + ['-o', 'ServerAliveInterval=5', '-o', 'ServerAliveCountMax=3',
@@ -97,6 +97,78 @@ class BoardWorker:
 WORKER = None
 
 
+def runtime_name():
+    return os.environ.get('RFSOC_LIVE_RUNTIME', 'coexist_vitis2024_2_csa_lpd_irqfix')
+
+
+class ColdBoard(RuntimeError):
+    """The live FPGA image is not loaded, as after a reboot."""
+
+
+def wait_for_board():
+    """The board needs about a minute after power-on before SSH answers."""
+    deadline = time.monotonic() + 90
+    while subprocess.run(SSH + ['true'], capture_output=True).returncode:
+        if time.monotonic() > deadline:
+            raise RuntimeError('Board not reachable; check its power and USB cable')
+        update(message='Waiting for the board')
+        time.sleep(3)
+
+
+def start_worker():
+    worker = BoardWorker()
+    deadline = time.monotonic() + 45
+    try:
+        with (ROOT/'results/live_worker_init.log').open('w') as log:
+            cold = False
+            while True:
+                try:
+                    line = worker.next_line(deadline)
+                except RuntimeError as exc:
+                    if cold:
+                        raise ColdBoard('FPGA image not loaded') from exc
+                    raise
+                log.write(line)
+                # The worker checks the image identity before it touches any register.
+                cold = cold or 'Expected coexist overlay is not active' in line
+                try:
+                    event = json.loads(line)
+                except ValueError:
+                    continue
+                if isinstance(event, dict) and event.get('event') == 'ready':
+                    return worker, event
+    except BaseException:
+        worker.close()
+        raise
+
+
+def cold_start():
+    """Interrupt map, then FPGA image, RF off. See src/cold_start.py."""
+    update(message='Board restarted · preparing FPGA')
+    args = ['sudo', '-n', 'env', 'BOARD=RFSoC4x2', 'XILINX_XRT=/usr', PYNQ, '-u',
+            REMOTE + '/src/cold_start.py', '--runtime', runtime_name()]
+    process = subprocess.Popen(SSH[:-1] + ['-o', 'ServerAliveInterval=5', '-o', 'ServerAliveCountMax=6', HOST, shlex.join(args)],
+                               stdin=subprocess.DEVNULL, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True)
+    failure, done = None, False
+    with (ROOT/'results/live_cold_start.log').open('w') as log:
+        for line in process.stdout:
+            log.write(line)
+            log.flush()
+            try:
+                event = json.loads(line)
+            except ValueError:
+                continue
+            kind = event.get('event') if isinstance(event, dict) else None
+            if kind == 'cold_start':
+                update(message=event['message'])
+            elif kind == 'cold_start_failed':
+                failure = event['message']
+            elif kind == 'cold_start_done':
+                done = True
+    if process.wait() or not done:
+        raise RuntimeError(failure or 'Lost the board while loading the FPGA; see results/live_cold_start.log')
+
+
 def initialize():
     global WORKER, ACTIVE
     with LOCK:
@@ -108,18 +180,13 @@ def initialize():
         STATE.update(status='initializing', message='Initializing hardware', hardware_ready=False)
     worker = None
     try:
-        worker = BoardWorker()
-        deadline = time.monotonic() + 45
-        with (ROOT/'results/live_worker_init.log').open('w') as log:
-            while True:
-                line = worker.next_line(deadline)
-                log.write(line)
-                try:
-                    event = json.loads(line)
-                except ValueError:
-                    continue
-                if isinstance(event, dict) and event.get('event') == 'ready':
-                    break
+        wait_for_board()
+        try:
+            worker, event = start_worker()
+        except ColdBoard:
+            cold_start()
+            update(message='Starting DPU')
+            worker, event = start_worker()
         WORKER = worker
         update(status='idle', message='Hardware ready', hardware_ready=True, transport=event.get('transport'))
     except Exception as exc:

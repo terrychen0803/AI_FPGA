@@ -42,6 +42,8 @@ bash start.sh
 
 在執行服務的電腦打開 [Live Demo](http://127.0.0.1:8765/)。先按 Initialize，再選擇 ARM CPU、DPU 或 Host GPU、影像及單張／6 張／30 張，按 Start Live。Stop 會在安全停點結束 RF。Recorded OTA 可回放已儲存的六筆實測。
 
+板子重開後同樣按 Initialize Hardware：服務會等開機完成、套用 DPU 中斷設定、載入 FPGA 映像並讀回確認，再啟動 DPU，過程中 RF 關閉。若先前的 FPGA 載入中斷，服務不會自動重試，需先檢查 `LOAD_ATTEMPT_PENDING.json`。主機服務與 SSH 通道仍須先在執行。
+
 若需要更新板端 Demo 控制檔，先確認板端無 RF 工作，再執行 bash install-board-demo.sh。此指令同步控制腳本、解碼程式、Notebook、展示檔案及所選 FPGA 部署檔；不會載入 FPGA。
 
 ### 板端 Jupyter
