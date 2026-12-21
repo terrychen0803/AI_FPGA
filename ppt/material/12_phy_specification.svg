@@ -1,0 +1,386 @@
+<?xml version="1.0" encoding="utf-8" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN"
+  "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<svg xmlns:xlink="http://www.w3.org/1999/xlink" width="619.2pt" height="437.831719pt" viewBox="0 0 619.2 437.831719" xmlns="http://www.w3.org/2000/svg" version="1.1">
+ <metadata>
+  <rdf:RDF xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:cc="http://creativecommons.org/ns#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+   <cc:Work>
+    <dc:type rdf:resource="http://purl.org/dc/dcmitype/StillImage"/>
+    <dc:date>2026-12-21T17:15:34.471860</dc:date>
+    <dc:format>image/svg+xml</dc:format>
+    <dc:creator>
+     <cc:Agent>
+      <dc:title>Matplotlib v3.10.9, https://matplotlib.org/</dc:title>
+     </cc:Agent>
+    </dc:creator>
+   </cc:Work>
+  </rdf:RDF>
+ </metadata>
+ <defs>
+  <style type="text/css">*{stroke-linejoin: round; stroke-linecap: butt}</style>
+ </defs>
+ <g id="figure_1">
+  <g id="patch_1">
+   <path d="M 0 437.831719
+L 619.2 437.831719
+L 619.2 0
+L 0 0
+z
+" style="fill: #ffffff"/>
+  </g>
+  <g id="axes_1">
+   <g id="table_1">
+    <g id="patch_2">
+     <path d="M 11.52 57.4992
+L 220.176 57.4992
+M 220.176 31.608
+L 11.52 31.608
+M 11.52 57.4992
+" style="fill: #ffffff; stroke: #202d39; stroke-width: 0.8; stroke-linejoin: miter"/>
+    </g>
+    <g id="text_1">
+     <text style="font-weight: 700; font-size: 9.4px; font-family: 'DejaVu Serif'; text-anchor: start; fill: #202d39" x="32.3856" y="47.147413" transform="rotate(-0 32.3856 47.147413)">Parameter</text>
+    </g>
+    <g id="patch_3">
+     <path d="M 220.176 57.4992
+L 607.68 57.4992
+M 607.68 31.608
+L 220.176 31.608
+M 220.176 57.4992
+" style="fill: #ffffff; stroke: #202d39; stroke-width: 0.8; stroke-linejoin: miter"/>
+    </g>
+    <g id="text_2">
+     <text style="font-weight: 700; font-size: 9.4px; font-family: 'DejaVu Serif'; text-anchor: start; fill: #202d39" x="258.9264" y="47.147413" transform="rotate(-0 258.9264 47.147413)">Implemented value</text>
+    </g>
+    <g id="patch_4">
+     <path d="M 11.52 83.3904
+M 220.176 83.3904
+M 220.176 57.4992
+M 11.52 57.4992
+M 11.52 83.3904
+" style="fill: #ffffff; stroke: #202d39; stroke-width: 0.8; stroke-linejoin: miter"/>
+    </g>
+    <g id="text_3">
+     <text style="font-size: 9.4px; font-family: 'DejaVu Serif'; text-anchor: start" x="32.3856" y="73.038613" transform="rotate(-0 32.3856 73.038613)">RF path</text>
+    </g>
+    <g id="patch_5">
+     <path d="M 220.176 83.3904
+M 607.68 83.3904
+M 607.68 57.4992
+M 220.176 57.4992
+M 220.176 83.3904
+" style="fill: #ffffff; stroke: #202d39; stroke-width: 0.8; stroke-linejoin: miter"/>
+    </g>
+    <g id="text_4">
+     <text style="font-size: 9.4px; font-family: 'DejaVu Serif'; text-anchor: start" x="258.9264" y="72.971784" transform="rotate(-0 258.9264 72.971784)">500 MHz · DAC B → antenna → ADC C (single RFSoC4x2)</text>
+    </g>
+    <g id="patch_6">
+     <path d="M 11.52 109.2816
+M 220.176 109.2816
+M 220.176 83.3904
+M 11.52 83.3904
+M 11.52 109.2816
+" style="fill: #ffffff; stroke: #202d39; stroke-width: 0.8; stroke-linejoin: miter"/>
+    </g>
+    <g id="text_5">
+     <text style="font-size: 9.4px; font-family: 'DejaVu Serif'; text-anchor: start" x="32.3856" y="98.929813" transform="rotate(-0 32.3856 98.929813)">RFDC / complex stream</text>
+    </g>
+    <g id="patch_7">
+     <path d="M 220.176 109.2816
+M 607.68 109.2816
+M 607.68 83.3904
+M 220.176 83.3904
+M 220.176 109.2816
+" style="fill: #ffffff; stroke: #202d39; stroke-width: 0.8; stroke-linejoin: miter"/>
+    </g>
+    <g id="text_6">
+     <text style="font-size: 9.4px; font-family: 'DejaVu Serif'; text-anchor: start" x="258.9264" y="98.929813" transform="rotate(-0 258.9264 98.929813)">4.9152 GS/s · RFDC ×16 / ÷16 · 307.2 MS/s</text>
+    </g>
+    <g id="patch_8">
+     <path d="M 11.52 135.1728
+M 220.176 135.1728
+M 220.176 109.2816
+M 11.52 109.2816
+M 11.52 135.1728
+" style="fill: #ffffff; stroke: #202d39; stroke-width: 0.8; stroke-linejoin: miter"/>
+    </g>
+    <g id="text_7">
+     <text style="font-size: 9.4px; font-family: 'DejaVu Serif'; text-anchor: start" x="32.3856" y="124.821013" transform="rotate(-0 32.3856 124.821013)">PL rate conversion / OFDM rate</text>
+    </g>
+    <g id="patch_9">
+     <path d="M 220.176 135.1728
+M 607.68 135.1728
+M 607.68 109.2816
+M 220.176 109.2816
+M 220.176 135.1728
+" style="fill: #ffffff; stroke: #202d39; stroke-width: 0.8; stroke-linejoin: miter"/>
+    </g>
+    <g id="text_8">
+     <text style="font-size: 9.4px; font-family: 'DejaVu Serif'; text-anchor: start" x="258.9264" y="124.821013" transform="rotate(-0 258.9264 124.821013)">CIC ×512 / ÷512 · 600 kS/s</text>
+    </g>
+    <g id="patch_10">
+     <path d="M 11.52 161.064
+M 220.176 161.064
+M 220.176 135.1728
+M 11.52 135.1728
+M 11.52 161.064
+" style="fill: #ffffff; stroke: #202d39; stroke-width: 0.8; stroke-linejoin: miter"/>
+    </g>
+    <g id="text_9">
+     <text style="font-size: 9.4px; font-family: 'DejaVu Serif'; text-anchor: start" x="32.3856" y="150.645384" transform="rotate(-0 32.3856 150.645384)">FFT / cyclic prefix</text>
+    </g>
+    <g id="patch_11">
+     <path d="M 220.176 161.064
+M 607.68 161.064
+M 607.68 135.1728
+M 220.176 135.1728
+M 220.176 161.064
+" style="fill: #ffffff; stroke: #202d39; stroke-width: 0.8; stroke-linejoin: miter"/>
+    </g>
+    <g id="text_10">
+     <text style="font-size: 9.4px; font-family: 'DejaVu Serif'; text-anchor: start" x="258.9264" y="150.645384" transform="rotate(-0 258.9264 150.645384)">64 points / 60 samples · spacing 9.375 kHz</text>
+    </g>
+    <g id="patch_12">
+     <path d="M 11.52 186.9552
+M 220.176 186.9552
+M 220.176 161.064
+M 11.52 161.064
+M 11.52 186.9552
+" style="fill: #ffffff; stroke: #202d39; stroke-width: 0.8; stroke-linejoin: miter"/>
+    </g>
+    <g id="text_11">
+     <text style="font-size: 9.4px; font-family: 'DejaVu Serif'; text-anchor: start" x="32.3856" y="176.603413" transform="rotate(-0 32.3856 176.603413)">Data bins / modulation</text>
+    </g>
+    <g id="patch_13">
+     <path d="M 220.176 186.9552
+M 607.68 186.9552
+M 607.68 161.064
+M 220.176 161.064
+M 220.176 186.9552
+" style="fill: #ffffff; stroke: #202d39; stroke-width: 0.8; stroke-linejoin: miter"/>
+    </g>
+    <g id="text_12">
+     <text style="font-size: 9.4px; font-family: 'DejaVu Serif'; text-anchor: start" x="258.9264" y="176.603413" transform="rotate(-0 258.9264 176.603413)">0–16, 48–63 · 33 bins · 16-QAM</text>
+    </g>
+    <g id="patch_14">
+     <path d="M 11.52 212.8464
+M 220.176 212.8464
+M 220.176 186.9552
+M 11.52 186.9552
+M 11.52 212.8464
+" style="fill: #ffffff; stroke: #202d39; stroke-width: 0.8; stroke-linejoin: miter"/>
+    </g>
+    <g id="text_13">
+     <text style="font-size: 9.4px; font-family: 'DejaVu Serif'; text-anchor: start" x="32.3856" y="202.494613" transform="rotate(-0 32.3856 202.494613)">Pilot bins / reference levels</text>
+    </g>
+    <g id="patch_15">
+     <path d="M 220.176 212.8464
+M 607.68 212.8464
+M 607.68 186.9552
+M 220.176 186.9552
+M 220.176 212.8464
+" style="fill: #ffffff; stroke: #202d39; stroke-width: 0.8; stroke-linejoin: miter"/>
+    </g>
+    <g id="text_14">
+     <text style="font-size: 9.4px; font-family: 'DejaVu Serif'; text-anchor: start" x="258.9264" y="202.427784" transform="rotate(-0 258.9264 202.427784)">0–17, 47–63 · 35 bins · real ±8192 before scaling</text>
+    </g>
+    <g id="patch_16">
+     <path d="M 11.52 238.7376
+M 220.176 238.7376
+M 220.176 212.8464
+M 11.52 212.8464
+M 11.52 238.7376
+" style="fill: #ffffff; stroke: #202d39; stroke-width: 0.8; stroke-linejoin: miter"/>
+    </g>
+    <g id="text_15">
+     <text style="font-size: 9.4px; font-family: 'DejaVu Serif'; text-anchor: start" x="32.3856" y="228.385813" transform="rotate(-0 32.3856 228.385813)">Nominal bin-count bandwidth</text>
+    </g>
+    <g id="patch_17">
+     <path d="M 220.176 238.7376
+M 607.68 238.7376
+M 607.68 212.8464
+M 220.176 212.8464
+M 220.176 238.7376
+" style="fill: #ffffff; stroke: #202d39; stroke-width: 0.8; stroke-linejoin: miter"/>
+    </g>
+    <g id="text_16">
+     <text style="font-size: 9.4px; font-family: 'DejaVu Serif'; text-anchor: start" x="258.9264" y="228.385813" transform="rotate(-0 258.9264 228.385813)">309.375 kHz (data) / 328.125 kHz (pilot)</text>
+    </g>
+    <g id="patch_18">
+     <path d="M 11.52 264.6288
+M 220.176 264.6288
+M 220.176 238.7376
+M 11.52 238.7376
+M 11.52 264.6288
+" style="fill: #ffffff; stroke: #202d39; stroke-width: 0.8; stroke-linejoin: miter"/>
+    </g>
+    <g id="text_17">
+     <text style="font-size: 9.4px; font-family: 'DejaVu Serif'; text-anchor: start" x="32.3856" y="254.277013" transform="rotate(-0 32.3856 254.277013)">Frame / nominal bit rates</text>
+    </g>
+    <g id="patch_19">
+     <path d="M 220.176 264.6288
+M 607.68 264.6288
+M 607.68 238.7376
+M 220.176 238.7376
+M 220.176 264.6288
+" style="fill: #ffffff; stroke: #202d39; stroke-width: 0.8; stroke-linejoin: miter"/>
+    </g>
+    <g id="text_18">
+     <text style="font-size: 9.4px; font-family: 'DejaVu Serif'; text-anchor: start" x="258.9264" y="254.277013" transform="rotate(-0 258.9264 254.277013)">248 samples · 132 mapped bits or 128 record bits per frame</text>
+    </g>
+    <g id="patch_20">
+     <path d="M 11.52 290.52
+L 220.176 290.52
+M 220.176 264.6288
+M 11.52 264.6288
+M 11.52 290.52
+" style="fill: #ffffff; stroke: #202d39; stroke-width: 0.8; stroke-linejoin: miter"/>
+    </g>
+    <g id="text_19">
+     <text style="font-size: 9.4px; font-family: 'DejaVu Serif'; text-anchor: start" x="32.3856" y="280.168213" transform="rotate(-0 32.3856 280.168213)">Application record</text>
+    </g>
+    <g id="patch_21">
+     <path d="M 220.176 290.52
+L 607.68 290.52
+M 607.68 264.6288
+M 220.176 264.6288
+M 220.176 290.52
+" style="fill: #ffffff; stroke: #202d39; stroke-width: 0.8; stroke-linejoin: miter"/>
+    </g>
+    <g id="text_20">
+     <text style="font-size: 9.4px; font-family: 'DejaVu Serif'; text-anchor: start" x="258.9264" y="280.101384" transform="rotate(-0 258.9264 280.101384)">16 bytes incl. CRC-16/CCITT-FALSE · no FEC · 1 padding nibble</text>
+    </g>
+   </g>
+  </g>
+  <g id="axes_2">
+   <g id="patch_22">
+    <path d="M 43.92 375.336
+L 575.28 375.336
+L 575.28 317.304
+L 43.92 317.304
+z
+" style="fill: #ffffff"/>
+   </g>
+   <g id="patch_23">
+    <path d="M 43.92 375.336
+L 172.474839 375.336
+L 172.474839 317.304
+L 43.92 317.304
+z
+" clip-path="url(#p5524444b8c)" style="fill: #e9f0f6; stroke: #202d39; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_24">
+    <path d="M 172.474839 375.336
+L 309.6 375.336
+L 309.6 317.304
+L 172.474839 317.304
+z
+" clip-path="url(#p5524444b8c)" style="fill: #ffffff; stroke: #202d39; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_25">
+    <path d="M 309.6 375.336
+L 438.154839 375.336
+L 438.154839 317.304
+L 309.6 317.304
+z
+" clip-path="url(#p5524444b8c)" style="fill: #e9f0f6; stroke: #202d39; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_26">
+    <path d="M 438.154839 375.336
+L 575.28 375.336
+L 575.28 317.304
+L 438.154839 317.304
+z
+" clip-path="url(#p5524444b8c)" style="fill: #ffffff; stroke: #202d39; stroke-linejoin: miter"/>
+   </g>
+   <g id="matplotlib.axis_1">
+    <g id="xtick_1">
+     <g id="line2d_1">
+      <defs>
+       <path id="mb25fdc1e76" d="M 0 0
+L 0 3
+" style="stroke: #000000; stroke-width: 0.8"/>
+      </defs>
+      <g>
+       <use xlink:href="#mb25fdc1e76" x="43.92" y="375.336" style="stroke: #000000; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_21">
+      <text style="font-size: 10px; font-family: 'DejaVu Serif'; text-anchor: middle" x="43.92" y="389.434438" transform="rotate(-0 43.92 389.434438)">0</text>
+     </g>
+    </g>
+    <g id="xtick_2">
+     <g id="line2d_2">
+      <g>
+       <use xlink:href="#mb25fdc1e76" x="172.474839" y="375.336" style="stroke: #000000; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_22">
+      <text style="font-size: 10px; font-family: 'DejaVu Serif'; text-anchor: middle" x="172.474839" y="389.434438" transform="rotate(-0 172.474839 389.434438)">60</text>
+     </g>
+    </g>
+    <g id="xtick_3">
+     <g id="line2d_3">
+      <g>
+       <use xlink:href="#mb25fdc1e76" x="309.6" y="375.336" style="stroke: #000000; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_23">
+      <text style="font-size: 10px; font-family: 'DejaVu Serif'; text-anchor: middle" x="309.6" y="389.434438" transform="rotate(-0 309.6 389.434438)">124</text>
+     </g>
+    </g>
+    <g id="xtick_4">
+     <g id="line2d_4">
+      <g>
+       <use xlink:href="#mb25fdc1e76" x="438.154839" y="375.336" style="stroke: #000000; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_24">
+      <text style="font-size: 10px; font-family: 'DejaVu Serif'; text-anchor: middle" x="438.154839" y="389.434438" transform="rotate(-0 438.154839 389.434438)">184</text>
+     </g>
+    </g>
+    <g id="xtick_5">
+     <g id="line2d_5">
+      <g>
+       <use xlink:href="#mb25fdc1e76" x="575.28" y="375.336" style="stroke: #000000; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_25">
+      <text style="font-size: 10px; font-family: 'DejaVu Serif'; text-anchor: middle" x="575.28" y="389.434438" transform="rotate(-0 575.28 389.434438)">248</text>
+     </g>
+    </g>
+    <g id="text_26">
+     <text style="font-size: 10px; font-family: 'DejaVu Serif'; text-anchor: middle" x="309.6" y="403.112563" transform="rotate(-0 309.6 403.112563)">Complex sample offset (frame boundaries)</text>
+    </g>
+   </g>
+   <g id="matplotlib.axis_2"/>
+   <g id="text_27">
+    <text style="font-size: 10px; font-family: 'DejaVu Serif'" transform="translate(101.007576 343.480469)">CP</text>
+    <text style="font-size: 10px; font-family: 'DejaVu Serif'" transform="translate(101.834919 354.678281)">60</text>
+   </g>
+   <g id="text_28">
+    <text style="font-size: 10px; font-family: 'DejaVu Serif'" transform="translate(229.455388 343.480469)">Pilot</text>
+    <text style="font-size: 10px; font-family: 'DejaVu Serif'" transform="translate(234.674919 354.678281)">64</text>
+   </g>
+   <g id="text_29">
+    <text style="font-size: 10px; font-family: 'DejaVu Serif'" transform="translate(366.687576 343.480469)">CP</text>
+    <text style="font-size: 10px; font-family: 'DejaVu Serif'" transform="translate(367.514919 354.678281)">60</text>
+   </g>
+   <g id="text_30">
+    <text style="font-size: 10px; font-family: 'DejaVu Serif'" transform="translate(494.736951 343.480469)">Data</text>
+    <text style="font-size: 10px; font-family: 'DejaVu Serif'" transform="translate(500.354919 354.678281)">64</text>
+   </g>
+  </g>
+  <g id="text_31">
+   <text style="font-size: 9px; font-family: 'DejaVu Serif'; text-anchor: middle" x="309.6" y="424.44" transform="rotate(-0 309.6 424.44)">413.333 µs per pilot–data pair · 319.355 kbit/s mapped · 309.677 kbit/s record bits (nominal)</text>
+  </g>
+  <g id="text_32">
+   <text style="font-weight: 700; font-size: 12px; font-family: 'DejaVu Serif'; text-anchor: middle" x="309.6" y="20.638125" transform="rotate(-0 309.6 20.638125)">Table I. Implemented narrowband OFDM PHY</text>
+  </g>
+ </g>
+ <defs>
+  <clipPath id="p5524444b8c">
+   <rect x="43.92" y="317.304" width="531.36" height="58.032"/>
+  </clipPath>
+ </defs>
+</svg>

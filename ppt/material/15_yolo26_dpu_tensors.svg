@@ -1,0 +1,262 @@
+<?xml version="1.0" encoding="utf-8" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN"
+  "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<svg xmlns:xlink="http://www.w3.org/1999/xlink" width="586.08pt" height="209.719688pt" viewBox="0 0 586.08 209.719688" xmlns="http://www.w3.org/2000/svg" version="1.1">
+ <metadata>
+  <rdf:RDF xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:cc="http://creativecommons.org/ns#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+   <cc:Work>
+    <dc:type rdf:resource="http://purl.org/dc/dcmitype/StillImage"/>
+    <dc:date>2026-12-21T17:15:36.675066</dc:date>
+    <dc:format>image/svg+xml</dc:format>
+    <dc:creator>
+     <cc:Agent>
+      <dc:title>Matplotlib v3.10.9, https://matplotlib.org/</dc:title>
+     </cc:Agent>
+    </dc:creator>
+   </cc:Work>
+  </rdf:RDF>
+ </metadata>
+ <defs>
+  <style type="text/css">*{stroke-linejoin: round; stroke-linecap: butt}</style>
+ </defs>
+ <g id="figure_1">
+  <g id="patch_1">
+   <path d="M 0 209.719688
+L 586.08 209.719688
+L 586.08 0
+L 0 0
+z
+" style="fill: #ffffff"/>
+  </g>
+  <g id="axes_1">
+   <g id="table_1">
+    <g id="patch_2">
+     <path d="M 11.52 79.074
+L 101.6064 79.074
+M 101.6064 48.456
+L 11.52 48.456
+M 11.52 79.074
+" style="fill: #ffffff; stroke: #202d39; stroke-width: 0.8; stroke-linejoin: miter"/>
+    </g>
+    <g id="text_1">
+     <text style="font-weight: 700; font-size: 9.4px; font-family: 'DejaVu Serif'; text-anchor: start; fill: #202d39" x="20.52864" y="66.358813" transform="rotate(-0 20.52864 66.358813)">Scale / stride</text>
+    </g>
+    <g id="patch_3">
+     <path d="M 101.6064 79.074
+L 242.3664 79.074
+M 242.3664 48.456
+L 101.6064 48.456
+M 101.6064 79.074
+" style="fill: #ffffff; stroke: #202d39; stroke-width: 0.8; stroke-linejoin: miter"/>
+    </g>
+    <g id="text_2">
+     <text style="font-weight: 700; font-size: 9.4px; font-family: 'DejaVu Serif'; text-anchor: start; fill: #202d39" x="115.6824" y="66.358813" transform="rotate(-0 115.6824 66.358813)">BBox output (NHWC)</text>
+    </g>
+    <g id="patch_4">
+     <path d="M 242.3664 79.074
+L 315.5616 79.074
+M 315.5616 48.456
+L 242.3664 48.456
+M 242.3664 79.074
+" style="fill: #ffffff; stroke: #202d39; stroke-width: 0.8; stroke-linejoin: miter"/>
+    </g>
+    <g id="text_3">
+     <text style="font-weight: 700; font-size: 9.4px; font-family: 'DejaVu Serif'; text-anchor: start; fill: #202d39" x="249.68592" y="66.358813" transform="rotate(-0 249.68592 66.358813)">BBox scale</text>
+    </g>
+    <g id="patch_5">
+     <path d="M 315.5616 79.074
+L 478.8432 79.074
+M 478.8432 48.456
+L 315.5616 48.456
+M 315.5616 79.074
+" style="fill: #ffffff; stroke: #202d39; stroke-width: 0.8; stroke-linejoin: miter"/>
+    </g>
+    <g id="text_4">
+     <text style="font-weight: 700; font-size: 9.4px; font-family: 'DejaVu Serif'; text-anchor: start; fill: #202d39" x="331.88976" y="66.358813" transform="rotate(-0 331.88976 66.358813)">Class output (NHWC)</text>
+    </g>
+    <g id="patch_6">
+     <path d="M 478.8432 79.074
+L 574.56 79.074
+M 574.56 48.456
+L 478.8432 48.456
+M 478.8432 79.074
+" style="fill: #ffffff; stroke: #202d39; stroke-width: 0.8; stroke-linejoin: miter"/>
+    </g>
+    <g id="text_5">
+     <text style="font-weight: 700; font-size: 9.4px; font-family: 'DejaVu Serif'; text-anchor: start; fill: #202d39" x="488.41488" y="66.358813" transform="rotate(-0 488.41488 66.358813)">Class scale</text>
+    </g>
+    <g id="patch_7">
+     <path d="M 11.52 109.692
+M 101.6064 109.692
+M 101.6064 79.074
+M 11.52 79.074
+M 11.52 109.692
+" style="fill: #ffffff; stroke: #202d39; stroke-width: 0.8; stroke-linejoin: miter"/>
+    </g>
+    <g id="text_6">
+     <text style="font-size: 9.4px; font-family: 'DejaVu Serif'; text-anchor: start" x="20.52864" y="96.976813" transform="rotate(-0 20.52864 96.976813)">P3 / 8</text>
+    </g>
+    <g id="patch_8">
+     <path d="M 101.6064 109.692
+M 242.3664 109.692
+M 242.3664 79.074
+M 101.6064 79.074
+M 101.6064 109.692
+" style="fill: #ffffff; stroke: #202d39; stroke-width: 0.8; stroke-linejoin: miter"/>
+    </g>
+    <g id="text_7">
+     <text style="font-size: 9.4px; font-family: 'DejaVu Serif'; text-anchor: start" x="115.6824" y="96.976813" transform="rotate(-0 115.6824 96.976813)">1 × 80 × 80 × 4</text>
+    </g>
+    <g id="patch_9">
+     <path d="M 242.3664 109.692
+M 315.5616 109.692
+M 315.5616 79.074
+M 242.3664 79.074
+M 242.3664 109.692
+" style="fill: #ffffff; stroke: #202d39; stroke-width: 0.8; stroke-linejoin: miter"/>
+    </g>
+    <g id="text_8">
+     <text style="font-size: 9.4px; font-family: 'DejaVu Serif'; text-anchor: start" x="249.68592" y="96.976813" transform="rotate(-0 249.68592 96.976813)">0.125</text>
+    </g>
+    <g id="patch_10">
+     <path d="M 315.5616 109.692
+M 478.8432 109.692
+M 478.8432 79.074
+M 315.5616 79.074
+M 315.5616 109.692
+" style="fill: #ffffff; stroke: #202d39; stroke-width: 0.8; stroke-linejoin: miter"/>
+    </g>
+    <g id="text_9">
+     <text style="font-size: 9.4px; font-family: 'DejaVu Serif'; text-anchor: start" x="331.88976" y="96.976813" transform="rotate(-0 331.88976 96.976813)">1 × 80 × 80 × 1</text>
+    </g>
+    <g id="patch_11">
+     <path d="M 478.8432 109.692
+M 574.56 109.692
+M 574.56 79.074
+M 478.8432 79.074
+M 478.8432 109.692
+" style="fill: #ffffff; stroke: #202d39; stroke-width: 0.8; stroke-linejoin: miter"/>
+    </g>
+    <g id="text_10">
+     <text style="font-size: 9.4px; font-family: 'DejaVu Serif'; text-anchor: start" x="488.41488" y="96.976813" transform="rotate(-0 488.41488 96.976813)">0.25</text>
+    </g>
+    <g id="patch_12">
+     <path d="M 11.52 140.31
+M 101.6064 140.31
+M 101.6064 109.692
+M 11.52 109.692
+M 11.52 140.31
+" style="fill: #ffffff; stroke: #202d39; stroke-width: 0.8; stroke-linejoin: miter"/>
+    </g>
+    <g id="text_11">
+     <text style="font-size: 9.4px; font-family: 'DejaVu Serif'; text-anchor: start" x="20.52864" y="127.594813" transform="rotate(-0 20.52864 127.594813)">P4 / 16</text>
+    </g>
+    <g id="patch_13">
+     <path d="M 101.6064 140.31
+M 242.3664 140.31
+M 242.3664 109.692
+M 101.6064 109.692
+M 101.6064 140.31
+" style="fill: #ffffff; stroke: #202d39; stroke-width: 0.8; stroke-linejoin: miter"/>
+    </g>
+    <g id="text_12">
+     <text style="font-size: 9.4px; font-family: 'DejaVu Serif'; text-anchor: start" x="115.6824" y="127.594813" transform="rotate(-0 115.6824 127.594813)">1 × 40 × 40 × 4</text>
+    </g>
+    <g id="patch_14">
+     <path d="M 242.3664 140.31
+M 315.5616 140.31
+M 315.5616 109.692
+M 242.3664 109.692
+M 242.3664 140.31
+" style="fill: #ffffff; stroke: #202d39; stroke-width: 0.8; stroke-linejoin: miter"/>
+    </g>
+    <g id="text_13">
+     <text style="font-size: 9.4px; font-family: 'DejaVu Serif'; text-anchor: start" x="249.68592" y="127.594813" transform="rotate(-0 249.68592 127.594813)">0.125</text>
+    </g>
+    <g id="patch_15">
+     <path d="M 315.5616 140.31
+M 478.8432 140.31
+M 478.8432 109.692
+M 315.5616 109.692
+M 315.5616 140.31
+" style="fill: #ffffff; stroke: #202d39; stroke-width: 0.8; stroke-linejoin: miter"/>
+    </g>
+    <g id="text_14">
+     <text style="font-size: 9.4px; font-family: 'DejaVu Serif'; text-anchor: start" x="331.88976" y="127.594813" transform="rotate(-0 331.88976 127.594813)">1 × 40 × 40 × 1</text>
+    </g>
+    <g id="patch_16">
+     <path d="M 478.8432 140.31
+M 574.56 140.31
+M 574.56 109.692
+M 478.8432 109.692
+M 478.8432 140.31
+" style="fill: #ffffff; stroke: #202d39; stroke-width: 0.8; stroke-linejoin: miter"/>
+    </g>
+    <g id="text_15">
+     <text style="font-size: 9.4px; font-family: 'DejaVu Serif'; text-anchor: start" x="488.41488" y="127.594813" transform="rotate(-0 488.41488 127.594813)">1.0</text>
+    </g>
+    <g id="patch_17">
+     <path d="M 11.52 170.928
+L 101.6064 170.928
+M 101.6064 140.31
+M 11.52 140.31
+M 11.52 170.928
+" style="fill: #ffffff; stroke: #202d39; stroke-width: 0.8; stroke-linejoin: miter"/>
+    </g>
+    <g id="text_16">
+     <text style="font-size: 9.4px; font-family: 'DejaVu Serif'; text-anchor: start" x="20.52864" y="158.212813" transform="rotate(-0 20.52864 158.212813)">P5 / 32</text>
+    </g>
+    <g id="patch_18">
+     <path d="M 101.6064 170.928
+L 242.3664 170.928
+M 242.3664 140.31
+M 101.6064 140.31
+M 101.6064 170.928
+" style="fill: #ffffff; stroke: #202d39; stroke-width: 0.8; stroke-linejoin: miter"/>
+    </g>
+    <g id="text_17">
+     <text style="font-size: 9.4px; font-family: 'DejaVu Serif'; text-anchor: start" x="115.6824" y="158.212813" transform="rotate(-0 115.6824 158.212813)">1 × 20 × 20 × 4</text>
+    </g>
+    <g id="patch_19">
+     <path d="M 242.3664 170.928
+L 315.5616 170.928
+M 315.5616 140.31
+M 242.3664 140.31
+M 242.3664 170.928
+" style="fill: #ffffff; stroke: #202d39; stroke-width: 0.8; stroke-linejoin: miter"/>
+    </g>
+    <g id="text_18">
+     <text style="font-size: 9.4px; font-family: 'DejaVu Serif'; text-anchor: start" x="249.68592" y="158.212813" transform="rotate(-0 249.68592 158.212813)">0.125</text>
+    </g>
+    <g id="patch_20">
+     <path d="M 315.5616 170.928
+L 478.8432 170.928
+M 478.8432 140.31
+M 315.5616 140.31
+M 315.5616 170.928
+" style="fill: #ffffff; stroke: #202d39; stroke-width: 0.8; stroke-linejoin: miter"/>
+    </g>
+    <g id="text_19">
+     <text style="font-size: 9.4px; font-family: 'DejaVu Serif'; text-anchor: start" x="331.88976" y="158.212813" transform="rotate(-0 331.88976 158.212813)">1 × 20 × 20 × 1</text>
+    </g>
+    <g id="patch_21">
+     <path d="M 478.8432 170.928
+L 574.56 170.928
+M 574.56 140.31
+M 478.8432 140.31
+M 478.8432 170.928
+" style="fill: #ffffff; stroke: #202d39; stroke-width: 0.8; stroke-linejoin: miter"/>
+    </g>
+    <g id="text_20">
+     <text style="font-size: 9.4px; font-family: 'DejaVu Serif'; text-anchor: start" x="488.41488" y="158.212813" transform="rotate(-0 488.41488 158.212813)">1.0</text>
+    </g>
+   </g>
+  </g>
+  <g id="text_21">
+   <text style="font-weight: 700; font-size: 12px; font-family: 'DejaVu Serif'; text-anchor: middle" x="293.04" y="20.638125" transform="rotate(-0 293.04 20.638125)">Table III. DPU INT8 output tensors measured through VART</text>
+  </g>
+  <g id="text_22">
+   <text style="font-size: 9px; font-family: 'DejaVu Serif'; text-anchor: middle" x="293.04" y="196.2" transform="rotate(-0 293.04 196.2)">Input: 1 × 640 × 640 × 3, contiguous NHWC INT8 (scale 1/64). ARM decodes the raw one-to-one head.</text>
+  </g>
+ </g>
+</svg>

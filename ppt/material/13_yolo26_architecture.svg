@@ -1,0 +1,172 @@
+<?xml version="1.0" encoding="utf-8" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN"
+  "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<svg xmlns:xlink="http://www.w3.org/1999/xlink" width="532.131891pt" height="274.462125pt" viewBox="0 0 532.131891 274.462125" xmlns="http://www.w3.org/2000/svg" version="1.1">
+ <metadata>
+  <rdf:RDF xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:cc="http://creativecommons.org/ns#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+   <cc:Work>
+    <dc:type rdf:resource="http://purl.org/dc/dcmitype/StillImage"/>
+    <dc:date>2026-12-21T17:15:34.917082</dc:date>
+    <dc:format>image/svg+xml</dc:format>
+    <dc:creator>
+     <cc:Agent>
+      <dc:title>Matplotlib v3.10.9, https://matplotlib.org/</dc:title>
+     </cc:Agent>
+    </dc:creator>
+   </cc:Work>
+  </rdf:RDF>
+ </metadata>
+ <defs>
+  <style type="text/css">*{stroke-linejoin: round; stroke-linecap: butt}</style>
+ </defs>
+ <g id="figure_1">
+  <g id="patch_1">
+   <path d="M 0 274.462125
+L 532.131891 274.462125
+L 532.131891 0
+L 0 0
+z
+" style="fill: #ffffff"/>
+  </g>
+  <g id="axes_1">
+   <g id="patch_2">
+    <path d="M 16.542 160.655325
+L 96.894 160.655325
+L 96.894 115.194525
+L 16.542 115.194525
+z
+" clip-path="url(#p4164104285)" style="fill: #e9f0f6; stroke: #365d80; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_3">
+    <path d="M 119.493 160.655325
+L 219.933 160.655325
+L 219.933 115.194525
+L 119.493 115.194525
+z
+" clip-path="url(#p4164104285)" style="fill: #e9f0f6; stroke: #365d80; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_4">
+    <path d="M 242.532 160.655325
+L 358.038 160.655325
+L 358.038 115.194525
+L 242.532 115.194525
+z
+" clip-path="url(#p4164104285)" style="fill: #e9f0f6; stroke: #365d80; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_5">
+    <path d="M 380.637 160.655325
+L 503.676 160.655325
+L 503.676 115.194525
+L 380.637 115.194525
+z
+" clip-path="url(#p4164104285)" style="fill: #e9f0f6; stroke: #365d80; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_6">
+    <path d="M 380.637 242.484765
+L 503.676 242.484765
+L 503.676 197.023965
+L 380.637 197.023965
+z
+" clip-path="url(#p4164104285)" style="fill: #e9f0f6; stroke: #365d80; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_7">
+    <path d="M 380.637 81.098925
+L 503.676 81.098925
+L 503.676 40.184205
+L 380.637 40.184205
+z
+" clip-path="url(#p4164104285)" style="fill: #e9f0f6; stroke: #365d80; stroke-linejoin: miter"/>
+   </g>
+   <g id="text_1">
+    <text style="font-size: 9px; font-family: 'DejaVu Serif'" transform="translate(33.072609 135.369347)">RGB input</text>
+    <text style="font-size: 9px; font-family: 'DejaVu Serif'" transform="translate(23.413781 145.447378)">3 × 640 × 640</text>
+   </g>
+   <g id="text_2">
+    <text style="font-size: 9px; font-family: 'DejaVu Serif'" transform="translate(126.218391 130.330331)">Backbone · L0–L10</text>
+    <text style="font-size: 9px; font-family: 'DejaVu Serif'" transform="translate(128.777063 140.408363)">Conv, C3k2, SPPF</text>
+    <text style="font-size: 9px; font-family: 'DejaVu Serif'" transform="translate(140.543156 150.486394)">L4 / L6 / L10</text>
+   </g>
+   <g id="text_3">
+    <text style="font-size: 9px; font-family: 'DejaVu Serif'" transform="translate(264.467813 130.330331)">Neck · L11–L22</text>
+    <text style="font-size: 9px; font-family: 'DejaVu Serif'" transform="translate(248.067422 140.408363)">Top-down + bottom-up</text>
+    <text style="font-size: 9px; font-family: 'DejaVu Serif'" transform="translate(265.388906 150.486394)">L16 / L19 / L22</text>
+   </g>
+   <g id="text_4">
+    <text style="font-size: 9px; font-family: 'DejaVu Serif'" transform="translate(414.080016 130.266347)">Detect · L23</text>
+    <text style="font-size: 9px; font-family: 'DejaVu Serif'" transform="translate(415.731656 140.344378)">P3 / P4 / P5</text>
+    <text style="font-size: 9px; font-family: 'DejaVu Serif'" transform="translate(396.504703 150.422409)">Single class: person</text>
+   </g>
+   <g id="patch_8">
+    <path d="M 96.894 137.924925
+Q 108.1935 137.924925 118.374966 137.924925
+" style="fill: none; stroke: #202d39; stroke-linecap: round"/>
+    <path d="M 114.374966 135.924925
+L 118.374966 137.924925
+L 114.374966 139.924925
+z
+" style="fill: #202d39; stroke: #202d39; stroke-linecap: round"/>
+   </g>
+   <g id="patch_9">
+    <path d="M 219.933 137.924925
+Q 231.2325 137.924925 241.413966 137.924925
+" style="fill: none; stroke: #202d39; stroke-linecap: round"/>
+    <path d="M 237.413966 135.924925
+L 241.413966 137.924925
+L 237.413966 139.924925
+z
+" style="fill: #202d39; stroke: #202d39; stroke-linecap: round"/>
+   </g>
+   <g id="patch_10">
+    <path d="M 358.038 137.924925
+Q 369.3375 137.924925 379.518966 137.924925
+" style="fill: none; stroke: #202d39; stroke-linecap: round"/>
+    <path d="M 375.518966 135.924925
+L 379.518966 137.924925
+L 375.518966 139.924925
+z
+" style="fill: #202d39; stroke: #202d39; stroke-linecap: round"/>
+   </g>
+   <g id="text_5">
+    <text style="font-size: 9px; font-family: 'DejaVu Serif'" transform="translate(414.082125 217.198787)">FP32 ONNX</text>
+    <text style="font-size: 9px; font-family: 'DejaVu Serif'" transform="translate(363.701109 227.276818)">ARM / GPU · decoded 1 × 300 × 6</text>
+   </g>
+   <g id="text_6">
+    <text style="font-size: 9px; font-family: 'DejaVu Serif'" transform="translate(397.003219 58.085987)">INT8 XModel · DPU</text>
+    <text style="font-size: 9px; font-family: 'DejaVu Serif'" transform="translate(389.342672 68.164018)">Six NHWC raw tensors</text>
+   </g>
+   <g id="patch_11">
+    <path d="M 442.1565 160.655325
+Q 442.1565 178.839645 442.1565 195.905931
+" style="fill: none; stroke: #202d39; stroke-linecap: round"/>
+    <path d="M 444.1565 191.905931
+L 442.1565 195.905931
+L 440.1565 191.905931
+z
+" style="fill: #202d39; stroke: #202d39; stroke-linecap: round"/>
+   </g>
+   <g id="patch_12">
+    <path d="M 442.1565 115.194525
+Q 442.1565 98.146725 442.1565 82.216959
+" style="fill: none; stroke: #202d39; stroke-linecap: round"/>
+    <path d="M 440.1565 86.216959
+L 442.1565 82.216959
+L 444.1565 86.216959
+z
+" style="fill: #202d39; stroke: #202d39; stroke-linecap: round"/>
+   </g>
+   <g id="text_7">
+    <text style="font-size: 10px; font-family: 'DejaVu Serif'" transform="translate(59.854094 215.862008)">Neck outputs into Detect (C × H × W)</text>
+    <text style="font-size: 10px; font-family: 'DejaVu Serif'" transform="translate(61.925188 227.05982)">P3: 64 × 80 × 80   P4: 128 × 40 × 40</text>
+    <text style="font-size: 10px; font-family: 'DejaVu Serif'" transform="translate(110.334563 238.257632)">P5: 256 × 20 × 20</text>
+   </g>
+   <g id="text_8">
+    <text style="font-weight: 700; font-size: 12px; font-family: 'DejaVu Serif'; text-anchor: middle" x="262.62" y="20.638125" transform="rotate(-0 262.62 20.638125)">Fig. 13. Actual YOLO26-fullcnn deployment graph</text>
+   </g>
+  </g>
+ </g>
+ <defs>
+  <clipPath id="p4164104285">
+   <rect x="11.52" y="35.638125" width="502.2" height="227.304"/>
+  </clipPath>
+ </defs>
+</svg>
