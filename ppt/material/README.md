@@ -1,0 +1,23 @@
+# Final report figures
+
+All plots use the actual measured YOLO26 and OFDM experiments. PNG (300 dpi for performance plots), SVG, and PDF versions are provided. Design diagrams are editable in [Design_Flow.drawio](Design_Flow.drawio); see [DESIGN_FLOW.md](DESIGN_FLOW.md) for the lecture-to-project correspondence and engineering explanation.
+
+| Figure | Caption / measurement scope |
+|---|---|
+| 06 | YOLO26 inference pipeline P50/P95 and loop-wall FPS, 100 runs per backend, six input images, batch 1. FP32 ARM/GPU vs INT8 DPU. |
+| 07 | End-to-end elapsed time from browser Start (all six board-side images ready) to CRC PASS display. Cold first record n=3; remaining records n=15, including batch startup and queue time. |
+| 08 | Mean sampled RFSoC nine monitored INA220 rails and host GPU board telemetry, approximately 2-second sampling. GPU idle power is included for ARM and DPU. No wall-power measurement. |
+| 09 | Sampled interval energy divided by successful application records. ARM first run omitted from energy because sampling began late; remaining two ARM, three DPU and three GPU sessions. Partial component energy only; no total system energy ranking. |
+| 10 | 16-QAM constellation, all locked application evaluation data symbols across three sessions per backend. Pilot-only gain fit and phase lock; transmitted payload used for reference evaluation after synchronization. EVM pooled from symbol error/reference energy. BER counts repeated snapshot bits. Each backend delivered 18/18 unique CRC records. |
+| 11 | Empirical normalized error density of the same evaluation symbols. |
+
+The primary RF test is DAC B → antenna → ADC C, 500 MHz, on one RFSoC4x2. These plots do not establish independent remote receiver performance or an independent-trials link BER. Cold/continuous latency differences are affected by RF reference recalibration. Separate inference precision and detection-accuracy differences have not been evaluated with mAP.
+
+Recreate the plots from the bundled sanitized benchmark summary and actual post-equalization I/Q symbols:
+
+```bash
+python3 -m pip install numpy matplotlib
+python3 ppt/material/plot_ieee_results.py
+```
+
+See [Live benchmark](../../docs/LIVE_GPU_BENCHMARK.md) and [repository coverage](../../docs/REPRODUCIBILITY_AUDIT.md).

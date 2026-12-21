@@ -107,3 +107,9 @@ python3 src/sample_live_power.py results/live_ui_benchmark/power.jsonl --host "$
 感測電源軌與 GPU 功率是分項遙測。整機插座功率、電源轉換損失與其餘 Host 元件尚未納入。
 
 實測延遲、RF 品質與分項能耗見 [三架構 Live 實測](docs/LIVE_GPU_BENCHMARK.md)。
+
+## 期末報告素材與重現範圍
+
+- [IEEE 圖表與流程圖說明](ppt/material/README.md)
+- [Design Flow 教學流程對照](ppt/material/DESIGN_FLOW.md)
+- [原始碼與建置檔案完整性盤點](docs/REPRODUCIBILITY_AUDIT.md)
