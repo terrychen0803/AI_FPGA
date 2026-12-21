@@ -113,3 +113,12 @@ python3 src/sample_live_power.py results/live_ui_benchmark/power.jsonl --host "$
 - [IEEE 圖表與流程圖說明](ppt/material/README.md)
 - [Design Flow 教學流程對照](ppt/material/DESIGN_FLOW.md)
 - [原始碼與建置檔案完整性盤點](docs/REPRODUCIBILITY_AUDIT.md)
+
+## 完整 FPGA 與 AI 工程包
+
+- [硬體重建、模型量化與板端部署](docs/BUILD_AND_DEPLOY.md)
+- [PHY 通訊與封包規格](docs/PHY_SPECIFICATION.md)
+- [YOLO26 AI 模型架構、參數及部署規格](docs/AI_MODEL_SPECIFICATION.md)
+- [原始碼與建置完整性盤點](docs/REPRODUCIBILITY_AUDIT.md)
+
+已測試的 BIT/HWH/XCLBIN、DPU XO、YOLO26 ONNX/XModel 及 XSA 分段檔可透過 `python3 scripts/verify_artifacts.py` 驗證。完整重建需要對應 Vivado/Vitis、AMD FFT C model、PYNQ 基礎環境與原課程校準資料。

@@ -1,0 +1,14 @@
+/dts-v1/;
+/plugin/;
+
+/ {
+    fragment@0 {
+        target-path = "/axi/zyxclmm_drm";
+        __overlay__ {
+            /* Slot 0 unused, slot 1 DPU on PL PS IRQ1 bit 0.
+             * SPI numbers are GIC interrupt IDs minus 32.
+             */
+            interrupts = <0 105 4>, <0 104 4>;
+        };
+    };
+};

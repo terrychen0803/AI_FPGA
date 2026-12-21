@@ -1,0 +1,15 @@
+{
+  "date": "2026-12-19",
+  "host_tools": "Vivado/Vitis 2024.2",
+  "files": {
+    "course_model_manifest.json": "412d2cac70e4aa9dc0c19a6cc63262747ddb0c7ac027a247b1cec106f8e21dfd",
+    "quantize_yolo26n.py": "d07abf4175c8c14b1ed0f81d4647740ac8beeefc4eee10a2befa4e210441a309",
+    "manifest.json": "bee8840496d2c5701b9c2ded33d492d047f44769d6fec674ec5cb9957b61887e"
+  },
+  "DPU_PYNQ_commit": "b2e018e8a6e4b93a1d793e02aa4c58ebd9d0f143",
+  "XRT_isolated_user_library_source_commit": "f5505e402c2ca1ffe45eb6d3a9399b23a0dc8776",
+  "Vitis_AI_model_tools_source_commit": "7a0d5a695027b0dc1494c7299918959608c3fab2",
+  "compiler_container": "xilinx/vitis-ai-pytorch-cpu:ubuntu2004-3.5.0.306",
+  "VART_board": "2.5 official pynq deb; system XRT2.17 remains; isolated XRT2.13 userlibs for VART process only",
+  "compiled_model_sha256": "e29c6890e0fdc976d718e52a75e094104f0ef9c8c06a5c0b10c76f99aed00568"
+}

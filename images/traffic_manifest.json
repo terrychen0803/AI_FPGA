@@ -1,0 +1,37 @@
+[
+  {
+    "file": "traffic_01.jpg",
+    "archive_member": "val_images/CrowdHuman/images/val/273278,1258ff00014096fd7.jpg",
+    "sha256": "30b978801e451d525244cb644b8b744e35c94fd23710761615a7b11fbff1fe6e",
+    "purpose": "fixed street-scene pedestrian demo; not mAP evaluation"
+  },
+  {
+    "file": "traffic_02.jpg",
+    "archive_member": "val_images/CrowdHuman/images/val/283647,7519000c9aa870c.jpg",
+    "sha256": "fbd50e32dfbd0c9228493846f0673ed5d9e9bb65b7e28bfdb00a6896af2fe95f",
+    "purpose": "fixed street-scene pedestrian demo; not mAP evaluation"
+  },
+  {
+    "file": "traffic_03.jpg",
+    "archive_member": "val_images/CrowdHuman/images/val/284193,97b90008b347af4.jpg",
+    "sha256": "6fd3761be2571181ef3fb5311b5385639e6a8e352083d06e3632db9fcdf18afb",
+    "purpose": "fixed street-scene pedestrian demo; not mAP evaluation"
+  },
+  {
+    "file": "traffic_04.jpg",
+    "archive_member": "val_images/CrowdHuman/images/val/283992,820d0002576e940.jpg",
+    "sha256": "5ec2d69de7069ecd7984dbf4bc35335d561f5837007ad9bdb3c4eb18d5150bcb",
+    "purpose": "fixed street-scene pedestrian demo; not mAP evaluation"
+  },
+  {
+    "file": "traffic_05.jpg",
+    "archive_member": "val_images/CrowdHuman/images/val/273275,566c70009f838cc0.jpg",
+    "sha256": "e747f71a6c3848aaa30c60e5df172813c7095bb0ae71239c607ae720aca8e6c3",
+    "purpose": "fixed street-scene pedestrian demo; not mAP evaluation"
+  },
+  {
+    "file": "bus.jpg",
+    "source": "https://raw.githubusercontent.com/ultralytics/ultralytics/main/ultralytics/assets/bus.jpg",
+    "sha256": "c02019c4979c191eb739ddd944445ef408dad5679acab6fd520ef9d434bfbc63"
+  }
+]

@@ -1,0 +1,95 @@
+{
+  "schema": "xilinx.com:schema:json_instance:1.0",
+  "ip_inst": {
+    "xci_name": "design_1_tx_gen_0_2",
+    "cell_name": "OFDM_TRX/tx_gen_0",
+    "component_reference": "xilinx.com:module_ref:tx_gen_tunable:1.0",
+    "ip_revision": "1",
+    "gen_directory": "../../../../../../project_3.gen/sources_1/bd/design_1/ip/design_1_tx_gen_0_2",
+    "parameters": {
+      "component_parameters": {
+        "Component_Name": [ { "value": "design_1_tx_gen_0_2", "resolve_type": "user", "usage": "all" } ]
+      },
+      "project_parameters": {
+        "ARCHITECTURE": [ { "value": "zynquplusRFSOC" } ],
+        "BASE_BOARD_PART": [ { "value": "realdigital.org:rfsoc4x2:part0:1.0" } ],
+        "BOARD_CONNECTIONS": [ { "value": "" } ],
+        "DEVICE": [ { "value": "xczu48dr" } ],
+        "PACKAGE": [ { "value": "ffvg1517" } ],
+        "PREFHDL": [ { "value": "VERILOG" } ],
+        "SILICON_REVISION": [ { "value": "" } ],
+        "SIMULATOR_LANGUAGE": [ { "value": "MIXED" } ],
+        "SPEEDGRADE": [ { "value": "-2" } ],
+        "STATIC_POWER": [ { "value": "" } ],
+        "TEMPERATURE_GRADE": [ { "value": "E" } ]
+      },
+      "runtime_parameters": {
+        "IPCONTEXT": [ { "value": "IP_Integrator" } ],
+        "IPREVISION": [ { "value": "1" } ],
+        "MANAGED": [ { "value": "TRUE" } ],
+        "OUTPUTDIR": [ { "value": "../../../../../../project_3.gen/sources_1/bd/design_1/ip/design_1_tx_gen_0_2" } ],
+        "SELECTEDSIMMODEL": [ { "value": "" } ],
+        "SHAREDDIR": [ { "value": "../../ipshared" } ],
+        "SWVERSION": [ { "value": "2024.2" } ],
+        "SYNTHESISFLOW": [ { "value": "GLOBAL" } ]
+      }
+    },
+    "boundary": {
+      "ports": {
+        "sys_clk": [ { "direction": "in" } ],
+        "sys_rst_n": [ { "direction": "in" } ],
+        "cfg_fft": [ { "direction": "out", "size_left": "15", "size_right": "0" } ],
+        "cfg_ifft": [ { "direction": "out", "size_left": "15", "size_right": "0" } ],
+        "cfg_valid": [ { "direction": "out" } ],
+        "rand_in0": [ { "direction": "in" } ],
+        "rand_in1": [ { "direction": "in" } ],
+        "rand_in2": [ { "direction": "in" } ],
+        "rand_in3": [ { "direction": "in" } ],
+        "ifft_din": [ { "direction": "out", "size_left": "31", "size_right": "0" } ],
+        "ifft_din_valid": [ { "direction": "out" } ],
+        "ifft_din_ready": [ { "direction": "in" } ],
+        "ifft_din_last": [ { "direction": "out" } ],
+        "cp_len": [ { "direction": "out", "size_left": "5", "size_right": "0" } ],
+        "tx_pattern0": [ { "direction": "out", "size_left": "63", "size_right": "0" } ],
+        "known_payload": [ { "direction": "in" } ],
+        "app_enable": [ { "direction": "in" } ],
+        "app_payload": [ { "direction": "in", "size_left": "127", "size_right": "0" } ],
+        "app_toggle": [ { "direction": "in" } ],
+        "app_ack": [ { "direction": "out" } ],
+        "app_shift": [ { "direction": "in", "size_left": "1", "size_right": "0" } ]
+      },
+      "interfaces": {
+        "sys_rst_n": {
+          "vlnv": "xilinx.com:signal:reset:1.0",
+          "abstraction_type": "xilinx.com:signal:reset_rtl:1.0",
+          "mode": "slave",
+          "parameters": {
+            "POLARITY": [ { "value": "ACTIVE_LOW", "value_src": "constant", "value_permission": "bd_and_user", "usage": "all" } ],
+            "INSERT_VIP": [ { "value": "0", "resolve_type": "user", "format": "long", "usage": "simulation.rtl", "is_ips_inferred": true, "is_static_object": false } ]
+          },
+          "port_maps": {
+            "RST": [ { "physical_name": "sys_rst_n" } ]
+          }
+        },
+        "sys_clk": {
+          "vlnv": "xilinx.com:signal:clock:1.0",
+          "abstraction_type": "xilinx.com:signal:clock_rtl:1.0",
+          "mode": "slave",
+          "parameters": {
+            "ASSOCIATED_RESET": [ { "value": "sys_rst_n", "value_src": "constant", "value_permission": "bd_and_user", "usage": "all" } ],
+            "FREQ_HZ": [ { "value": "307200000", "value_src": "user_prop", "value_permission": "bd_and_user", "resolve_type": "generated", "format": "long", "is_ips_inferred": true, "is_static_object": false } ],
+            "FREQ_TOLERANCE_HZ": [ { "value": "0", "value_permission": "bd_and_user", "resolve_type": "generated", "format": "long", "is_ips_inferred": true, "is_static_object": false } ],
+            "PHASE": [ { "value": "0.0", "value_permission": "bd_and_user", "resolve_type": "generated", "format": "float", "is_ips_inferred": true, "is_static_object": false } ],
+            "CLK_DOMAIN": [ { "value": "design_1_usp_rf_data_converter_0_0_clk_adc0", "value_src": "default_prop", "value_permission": "bd_and_user", "resolve_type": "generated", "is_ips_inferred": true, "is_static_object": false } ],
+            "ASSOCIATED_BUSIF": [ { "value": "", "value_permission": "bd_and_user", "resolve_type": "generated", "is_ips_inferred": true, "is_static_object": false } ],
+            "ASSOCIATED_PORT": [ { "value": "", "value_permission": "bd_and_user", "resolve_type": "generated", "is_ips_inferred": true, "is_static_object": false } ],
+            "INSERT_VIP": [ { "value": "0", "resolve_type": "user", "format": "long", "usage": "simulation.rtl", "is_ips_inferred": true, "is_static_object": false } ]
+          },
+          "port_maps": {
+            "CLK": [ { "physical_name": "sys_clk" } ]
+          }
+        }
+      }
+    }
+  }
+}

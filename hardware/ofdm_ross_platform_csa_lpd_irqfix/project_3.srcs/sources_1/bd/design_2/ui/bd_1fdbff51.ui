@@ -1,0 +1,86 @@
+{
+   "ActiveEmotionalView":"Default View",
+   "Default View_ScaleFactor":"0.647482",
+   "Default View_TopLeft":"463,-510",
+   "ExpandedHierarchyInLayout":"",
+   "guistr":"# # String gsaved with Nlview 7.8.0 2024-04-26 e1825d835c VDI=44 GEI=38 GUI=JA:21.0
+#  -string -flagsOSRD
+preplace inst ifft_1 -pg 1 -lvl 6 -x 1810 -y -100 -defaultsOSRD
+preplace inst tb_top_0 -pg 1 -lvl 4 -x 730 -y -300 -defaultsOSRD
+preplace inst fft_1 -pg 1 -lvl 6 -x 1810 -y 320 -defaultsOSRD
+preplace inst fft_time_sync_0 -pg 1 -lvl 5 -x 1240 -y 230 -defaultsOSRD
+preplace inst tx_gen_0 -pg 1 -lvl 2 -x -210 -y -60 -defaultsOSRD
+preplace inst tx_ifft_slice_0 -pg 1 -lvl 2 -x -210 -y 260 -defaultsOSRD
+preplace inst rx_fft_slice_0 -pg 1 -lvl 2 -x -210 -y 510 -defaultsOSRD
+preplace inst channelEst_0 -pg 1 -lvl 3 -x 260 -y 390 -defaultsOSRD
+preplace inst EQ_0 -pg 1 -lvl 4 -x 730 -y 350 -defaultsOSRD
+preplace inst cmpy_0 -pg 1 -lvl 5 -x 1240 -y 930 -defaultsOSRD
+preplace inst cmpy_1 -pg 1 -lvl 5 -x 1240 -y 1190 -defaultsOSRD
+preplace inst div_gen_0 -pg 1 -lvl 6 -x 1810 -y 800 -defaultsOSRD
+preplace inst div_gen_1 -pg 1 -lvl 6 -x 1810 -y 1020 -defaultsOSRD
+preplace inst prbs7_generator_0 -pg 1 -lvl 1 -x -670 -y -170 -defaultsOSRD
+preplace inst prbs7_generator_1 -pg 1 -lvl 1 -x -670 -y -50 -defaultsOSRD
+preplace inst prbs7_generator_2 -pg 1 -lvl 1 -x -670 -y 70 -defaultsOSRD
+preplace inst prbs7_generator_3 -pg 1 -lvl 1 -x -670 -y 190 -defaultsOSRD
+preplace inst delay_correlation_0 -pg 1 -lvl 5 -x 1240 -y -390 -defaultsOSRD
+preplace netloc EQ_0_div_din0_A 1 4 2 N 360 1510
+preplace netloc EQ_0_div_din0_B 1 4 2 990 100 1520
+preplace netloc EQ_0_div_din1_A 1 4 2 N 400 1460
+preplace netloc EQ_0_div_din1_B 1 4 2 N 380 1470
+preplace netloc EQ_0_div_din_valid 1 4 2 920J 370 1500
+preplace netloc EQ_0_mul_din0_A 1 4 1 980 240n
+preplace netloc EQ_0_mul_din0_B 1 4 1 960 260n
+preplace netloc EQ_0_mul_din1_A 1 4 1 910 280n
+preplace netloc EQ_0_mul_din1_B 1 4 1 900 300n
+preplace netloc EQ_0_mul_din_valid 1 4 1 950 220n
+preplace netloc channelEst_0_dout_I 1 3 1 430 280n
+preplace netloc channelEst_0_dout_I_ch 1 3 1 450 320n
+preplace netloc channelEst_0_dout_Q 1 3 1 440 300n
+preplace netloc channelEst_0_dout_Q_ch 1 3 1 500 340n
+preplace netloc channelEst_0_dout_cnt 1 3 1 510 360n
+preplace netloc channelEst_0_dout_valid 1 3 1 420 260n
+preplace netloc cmpy_0_m_axis_dout_tdata 1 3 3 490 1050 NJ 1050 1430
+preplace netloc cmpy_0_m_axis_dout_tvalid 1 3 3 520 610 NJ 610 1440
+preplace netloc cmpy_1_m_axis_dout_tdata 1 3 3 550 550 NJ 550 1450
+preplace netloc delay_correlation_0_frame_start 1 4 2 1050 -500 1500
+preplace netloc div_gen_0_m_axis_dout_tdata 1 3 4 560 540 NJ 540 NJ 540 2040
+preplace netloc div_gen_0_m_axis_dout_tvalid 1 3 4 540 560 NJ 560 NJ 560 2020
+preplace netloc div_gen_1_m_axis_dout_tdata 1 3 4 530 570 NJ 570 NJ 570 2050
+preplace netloc fft_1_m_axis_data_tdata 1 1 6 -450 600 -30 590 N 590 NJ 590 N 590 2060
+preplace netloc fft_1_m_axis_data_tlast 1 4 3 1040 70 NJ 70 2020
+preplace netloc fft_1_m_axis_data_tvalid 1 1 6 -390 120 100 100 N 100 980J 60 1600 90 2040
+preplace netloc fft_1_s_axis_data_tready 1 1 6 -400 110 N 110 N 110 1030 90 1580 100 2030
+preplace netloc fft_time_sync_0_fft_din 1 5 1 1570 190n
+preplace netloc fft_time_sync_0_fft_din_last 1 5 1 1550 230n
+preplace netloc fft_time_sync_0_fft_din_valid 1 5 1 1530 210n
+preplace netloc fft_time_sync_0_symbol_index_FD 1 2 4 100 580 NJ 580 NJ 580 1440
+preplace netloc ifft_1_m_axis_data_tdata 1 1 6 -440 -220 NJ -220 N -220 980J -260 NJ -260 2040
+preplace netloc ifft_1_m_axis_data_tlast 1 1 6 -430 80 NJ 80 N 80 NJ 80 NJ 80 2040
+preplace netloc ifft_1_m_axis_data_tvalid 1 1 6 -420 90 NJ 90 N 90 1020J -270 NJ -270 2060
+preplace netloc prbs7_generator_0_prbs_out 1 1 1 -480 -170n
+preplace netloc prbs7_generator_1_prbs_out 1 1 1 -550 -60n
+preplace netloc prbs7_generator_2_prbs_out 1 1 1 -480 -40n
+preplace netloc prbs7_generator_3_prbs_out 1 1 1 -460 -20n
+preplace netloc rx_fft_slice_0_fft_dout_cnt 1 2 1 40 420n
+preplace netloc rx_fft_slice_0_fft_dout_ready 1 2 5 0 600 N 600 NJ 600 NJ 600 2030
+preplace netloc rx_fft_slice_0_fft_dout_slice_I_16bit 1 2 1 20 380n
+preplace netloc rx_fft_slice_0_fft_dout_slice_Q_16bit 1 2 1 30 400n
+preplace netloc tb_top_0_reSync 1 4 1 930 -380n
+preplace netloc tb_top_0_sys_clk 1 0 6 -800 -250 -470 130 60 170 470 140 970 -20 1540
+preplace netloc tb_top_0_sys_rst_n 1 0 5 -790 -240 -490 140 80 140 460 130 1000
+preplace netloc tx_gen_0_cfg_fft 1 2 4 NJ -130 N -130 NJ -130 1590
+preplace netloc tx_gen_0_cfg_ifft 1 2 4 N -110 N -110 NJ -110 1600J
+preplace netloc tx_gen_0_cfg_valid 1 2 4 -20 -100 N -100 NJ -100 1560J
+preplace netloc tx_gen_0_cp_len 1 1 4 -410 100 -10 -400 N -400 N
+preplace netloc tx_gen_0_ifft_din 1 2 4 -30 -160 N -160 NJ -160 NJ
+preplace netloc tx_gen_0_ifft_din_last 1 2 4 0 -90 N -90 NJ -90 1500J
+preplace netloc tx_gen_0_ifft_din_valid 1 2 4 40 -80 N -80 NJ -80 1580J
+preplace netloc tx_gen_0_ifft_dout_slice 1 2 3 70 150 N 150 1010
+preplace netloc tx_gen_0_tx_pattern0 1 2 1 0 10n
+preplace netloc tx_ifft_slice_0_ifft_symbol_index 1 2 3 90J 160 NJ 160 930
+preplace netloc xfft_0_s_axis_data_tready 1 1 5 -390 -190 50 -70 N -70 N -70 1520
+levelinfo -pg 1 -820 -670 -210 260 730 1240 1810 2090
+pagesize -pg 1 -db -bbox -sgen -820 -550 2090 1310
+"
+}
+0

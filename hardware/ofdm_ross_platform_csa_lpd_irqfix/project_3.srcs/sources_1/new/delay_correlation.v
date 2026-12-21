@@ -1,0 +1,284 @@
+`timescale 1ns / 1ps
+//////////////////////////////////////////////////////////////////////////////////
+// Company: 
+// Engineer: 
+// 
+// Create Date: 2025/08/04 17:09:01
+// Design Name: 
+// Module Name: delay_correlation
+// Project Name: 
+// Target Devices: 
+// Tool Versions: 
+// Description: 
+// 
+// Dependencies: 
+// 
+// Revision:
+// Revision 0.01 - File Created
+// Additional Comments:
+// 
+//////////////////////////////////////////////////////////////////////////////////
+
+
+module delay_correlation(
+        sys_clk,
+        sys_rst_n,
+        cp_len,
+        
+        reSync,
+        
+        rf_din,
+        rf_din_valid,
+        
+        frame_start,
+        moving_avg_acc_abs_appr,
+        max_peak,
+        max_index,
+        state_out      
+    
+    );
+    
+input               sys_clk;
+input               sys_rst_n;
+
+input               reSync;
+input       [5:0]   cp_len; 
+input      [31:0]   rf_din;
+input               rf_din_valid;
+
+output              frame_start;
+output      [31:0]  moving_avg_acc_abs_appr;
+output reg [31:0] max_peak;
+output reg [31:0] max_index;
+output      [3:0] state_out;
+
+reg     [31:0]      reference_cnt;
+
+wire signed [15:0]      rf_din_I    = rf_din[15:0];
+wire signed [15:0]      rf_din_Q    = rf_din[31:16];
+
+
+
+always @(posedge sys_clk or negedge sys_rst_n) begin
+    if(!sys_rst_n) begin
+    end
+    else if (rf_din_valid) begin
+        //$display("%d %d", rf_din_I,rf_din_Q );                 
+    end
+end
+
+
+
+
+
+reg [31:0]  din_buffer[63:0];
+
+reg [5:0]   din_buffer_index;
+
+wire [31:0] din_delay_out   =  din_buffer[din_buffer_index];  
+
+wire signed [15:0]      din_delay_out_I    = din_delay_out[15:0];
+wire signed [15:0]      din_delay_out_Q    = din_delay_out[31:16];
+
+
+localparam  ST_IDLE     = 4'd0;
+localparam  ST_RESET    = 4'd1;
+localparam  ST_DET      = 4'd2;
+localparam  ST_DONE     = 4'd3;
+
+reg [3:0] state,state_n;
+assign state_out = state;
+
+
+wire reset_done = (din_buffer_index==6'd63);
+wire det_done;
+
+wire reSync_det;
+
+always @(posedge sys_clk or negedge sys_rst_n) begin
+    if (!sys_rst_n) begin
+        state   <= ST_IDLE;
+    end
+    else  begin
+        state   <= state_n;
+    end
+end
+
+always @(*) begin
+    case (state)
+            ST_IDLE:                                    state_n = ST_RESET;
+
+                            
+            ST_RESET:       if (reset_done==1'd1)       state_n = ST_DET;
+                            else                        state_n = ST_RESET;
+                            
+            ST_DET:         if (det_done==1'd1)         state_n = ST_DONE;
+                            else                        state_n = ST_DET;     
+                               
+            ST_DONE:        if (reSync_det)             state_n = ST_DET;
+                            else                        state_n = ST_DONE;
+
+    endcase
+end
+
+always @(posedge sys_clk) begin
+
+    if (state==ST_RESET) begin
+        din_buffer[din_buffer_index]      <= 'd0;    
+    end
+    else if (rf_din_valid) begin
+        din_buffer[din_buffer_index]      <= rf_din; 
+    end
+end
+
+// step 0 : reset memory
+// step 1 : get delay part
+// step 2 : do delya correlation 
+
+
+// (I0+jQ0)*(I1-jQ1) =I0*I1+ Q0*Q1 + j* (Q0*I1-Q1*I0)
+wire signed [31:0] delay_correlation_I_n = $signed(rf_din_I)*$signed(din_delay_out_I)+$signed(rf_din_Q)*$signed(din_delay_out_Q);
+wire signed [31:0] delay_correlation_Q_n = $signed(rf_din_Q)*$signed(din_delay_out_I)-$signed(rf_din_I)*$signed(din_delay_out_Q);
+
+reg signed [31:0] delay_correlation_I_r;
+reg signed [31:0] delay_correlation_Q_r;
+ 
+
+
+// step 3 : moving ave.
+
+reg signed [31:0] moving_avg_buffer_I[63:0];
+reg signed [31:0] moving_avg_buffer_Q[63:0];
+reg [5:0]         moving_avg_index;
+
+
+wire signed [31:0] moving_avg_buffer_dout_I =moving_avg_buffer_I[moving_avg_index];
+wire signed [31:0] moving_avg_buffer_dout_Q =moving_avg_buffer_Q[moving_avg_index];
+
+reg  signed [31:0] moving_avg_acc_I_r;
+reg  signed [31:0] moving_avg_acc_Q_r;
+
+wire signed [31:0] moving_avg_acc_I_n = moving_avg_acc_I_r+delay_correlation_I_r- moving_avg_buffer_dout_I;
+wire signed [31:0] moving_avg_acc_Q_n = moving_avg_acc_Q_r+delay_correlation_Q_r- moving_avg_buffer_dout_Q;
+
+
+assign         moving_avg_acc_abs_appr =  ((moving_avg_acc_I_r[31]==1'd1)?~moving_avg_acc_I_r:moving_avg_acc_I_r) +
+                                          ((moving_avg_acc_Q_r[31]==1'd1)?~moving_avg_acc_Q_r:moving_avg_acc_Q_r) ;
+
+
+
+// step 4 : find max peak
+
+//reg [31:0] max_peak;
+//reg [31:0] max_index;
+reg [31:0] survival_cnt;
+assign det_done = (survival_cnt==32'd1024);
+wire [31:0] kickoff_time_first =  max_index+ (32'd64+32'd60)*11+32'd30;   // +60/2=CP_len/2 
+wire [31:0] peak_threshold = 32'd30000000; 
+
+always @(posedge sys_clk or negedge sys_rst_n) begin
+    if(!sys_rst_n) begin
+        max_peak            <= 32'd0;
+        max_index           <= 'd0;
+        survival_cnt        <= 'd0;
+    end
+    else if ((state==ST_RESET || reSync_det) && rf_din_valid) begin
+        max_peak            <= 32'd0;
+        max_index           <= 'd0;
+        survival_cnt        <= 'd0;        
+    end
+    else if (state==ST_DET && rf_din_valid) begin
+        if (max_peak<moving_avg_acc_abs_appr) begin
+            max_peak        <= moving_avg_acc_abs_appr;
+            max_index       <= reference_cnt;
+            survival_cnt    <='d0;
+        end 
+        else 
+            survival_cnt    <= survival_cnt + 1'd1;                 
+    end
+end
+
+//  step 5 : gen. frame start
+
+reg [31:0] kickoff_time_r;
+assign     frame_start  = (kickoff_time_r==reference_cnt) && (state==ST_DONE);
+
+always @(posedge sys_clk or negedge sys_rst_n) begin
+    if(!sys_rst_n) begin
+        kickoff_time_r         <= 32'd0;
+    end
+    else if (state==ST_DET && rf_din_valid) begin
+        kickoff_time_r         <= kickoff_time_first;
+    end    
+    else if (state==ST_DONE && rf_din_valid) begin
+        if (frame_start)
+            kickoff_time_r <= kickoff_time_r + 32'd64+cp_len;
+    end
+    
+end
+
+
+
+
+always @(posedge sys_clk) begin
+    if (state==ST_RESET) begin
+        moving_avg_buffer_I[moving_avg_index]      <= 'd0;
+        moving_avg_buffer_Q[moving_avg_index]      <= 'd0;        
+    end    
+    else if (rf_din_valid) begin
+        moving_avg_buffer_I[moving_avg_index]      <= delay_correlation_I_r;
+        moving_avg_buffer_Q[moving_avg_index]      <= delay_correlation_Q_r;        
+    end
+end
+
+
+
+reg     reSync_r;
+assign  reSync_det = ({reSync_r,reSync}==2'b10);
+reg     reSync_det_r;
+
+
+always @(posedge sys_clk or negedge sys_rst_n) begin
+    if(!sys_rst_n) begin
+        reference_cnt           <= 32'd0;
+        din_buffer_index        <= 'd0;
+        delay_correlation_I_r   <= 'd0;
+        delay_correlation_Q_r   <= 'd0;
+                
+        moving_avg_index        <= 'd0;
+        moving_avg_acc_I_r      <= 'd0;
+        moving_avg_acc_Q_r      <= 'd0;   
+        reSync_r                <= 'd0;   
+        reSync_det_r            <= 'd0;  
+    end
+    else if (state==ST_RESET && rf_din_valid) begin
+        reference_cnt       <= 'd0;
+        din_buffer_index    <= din_buffer_index + 1'd1;
+        moving_avg_index    <= moving_avg_index + 1'd1;     
+        reSync_r            <= 'd0;
+        reSync_det_r            <= 'd0;                       
+    end    
+    else if (rf_din_valid) begin
+        reSync_r            <= reSync;
+        reSync_det_r        <= reSync_det;        
+        reference_cnt       <= reference_cnt + 1'd1;
+        din_buffer_index    <= din_buffer_index + 1'd1;
+        if (moving_avg_index==(cp_len-1'd1))
+            moving_avg_index    <= 'd0;        
+        else 
+            moving_avg_index    <= moving_avg_index + 1'd1;
+            
+        delay_correlation_I_r       <= delay_correlation_I_n >>>8;
+        delay_correlation_Q_r       <= delay_correlation_Q_n >>>8;            
+        moving_avg_acc_I_r          <= moving_avg_acc_I_n;
+        moving_avg_acc_Q_r          <= moving_avg_acc_Q_n;     
+        //$display("%d %d", delay_correlation_I_n,delay_correlation_Q_n );
+        //$display("%d %d", moving_avg_acc_I_r,moving_avg_acc_Q_r );                             
+    end
+end
+
+
+
+
+        
+endmodule

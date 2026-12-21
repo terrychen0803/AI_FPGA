@@ -1,0 +1,14 @@
+{
+  "tool": "Vivado 2024.2",
+  "bit_sha256": "cc487c72e9e9fcc6f78b746a226156a148db5a7d510a2be400bc4e8fb4f460dc",
+  "xsa_sha256": "a414b0cb3c6ccec6866d63f352d5c6455e1285c8ac8110d349248effeb4954fe",
+  "modified_source_sha256": {
+    "hardware/lab7_control_narrow.v": "057ef161690d29243b5a69acc36c9e7339ad53175d504d057ae5e26489a208d4",
+    "hardware/tx_gen_tunable.v": "badc30d81919a46703834ad06cb2efe38141f5cbfdc12c851d1278fecb4f67e8",
+    "hardware/ofdm_payload_project/project_3.srcs/sources_1/new/channelEst.v": "34fba2cc92dd16ef3fb1712129d75c5421b03c9d537c956ff486e235669bc8c1",
+    "hardware/ofdm_payload_project/project_3.srcs/constrs_1/new/timeing_constr.xdc": "a8fe0c97865618d69191453502403c5dafc44e3a63b1ac45b207e27a92b26ace"
+  },
+  "timing_report_sha256": "912bdec1303322245154789d8965c1bd84a8cce5ebb32d1b6d2b58dfc78f09e7",
+  "channel_estimator": "Raw pilot EMA alpha=1/4",
+  "scope": "Modified sources listed; not an exhaustive dependency lock for vendor IP"
+}

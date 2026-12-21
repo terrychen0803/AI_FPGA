@@ -1,0 +1,6 @@
+{
+  "vendor_scripts": "/home/icclz1/FPGA_class/edge_ai_traffic/vendor/DPUCZDX8G/prj/Vitis/scripts",
+  "configuration": "/home/icclz1/FPGA_class/edge_ai_traffic/vendor/DPU-PYNQ/boards/rfsoc4x2/dpu_conf.vh",
+  "local_script_change": "Explicit target part only; encrypted HDL and protection attributes untouched",
+  "status": "Packaging compatibility probe, not a validated DPU/OFDM design"
+}

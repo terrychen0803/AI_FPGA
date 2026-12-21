@@ -1,0 +1,180 @@
+{
+   "ActiveEmotionalView":"Default View",
+   "Default View_ScaleFactor":"0.964805",
+   "Default View_TopLeft":"2633,-459",
+   "ExpandedHierarchyInLayout":"",
+   "guistr":"# # String gsaved with Nlview 7.8.0 2024-04-26 e1825d835c VDI=44 GEI=38 GUI=JA:21.0
+#  -string -flagsOSRD
+preplace port sysref_in -pg 1 -lvl 0 -x -360 -y -490 -defaultsOSRD
+preplace port adc0_clk -pg 1 -lvl 0 -x -360 -y -510 -defaultsOSRD
+preplace port vin0_01 -pg 1 -lvl 0 -x -360 -y -470 -defaultsOSRD
+preplace port vin0_23 -pg 1 -lvl 0 -x -360 -y -450 -defaultsOSRD
+preplace port adc2_clk -pg 1 -lvl 0 -x -360 -y -590 -defaultsOSRD
+preplace port vin2_01 -pg 1 -lvl 0 -x -360 -y -370 -defaultsOSRD
+preplace port vin2_23 -pg 1 -lvl 0 -x -360 -y -530 -defaultsOSRD
+preplace port dac0_clk -pg 1 -lvl 0 -x -360 -y -570 -defaultsOSRD
+preplace port vout00 -pg 1 -lvl 6 -x 22490 -y -430 -defaultsOSRD
+preplace port dac2_clk -pg 1 -lvl 0 -x -360 -y -550 -defaultsOSRD
+preplace port vout20 -pg 1 -lvl 6 -x 22490 -y -410 -defaultsOSRD
+preplace port port-id_reSync -pg 1 -lvl 0 -x -360 -y -240 -defaultsOSRD
+preplace inst zynq_ultra_ps_e_0 -pg 1 -lvl 1 -x 90 -y 440 -defaultsOSRD
+preplace inst axi_smc -pg 1 -lvl 4 -x 21603 -y 1064 -defaultsOSRD
+preplace inst rst_ps8_0_99M -pg 1 -lvl 2 -x 1000 -y 490 -defaultsOSRD
+preplace inst usp_rf_data_converter_0 -pg 1 -lvl 2 -x 1000 -y -240 -defaultsOSRD
+preplace inst proc_sys_reset_0 -pg 1 -lvl 1 -x 90 -y -390 -defaultsOSRD
+preplace inst DC_gen_0 -pg 1 -lvl 1 -x 90 -y -610 -defaultsOSRD
+preplace inst xlconstant_0 -pg 1 -lvl 1 -x 90 -y -740 -defaultsOSRD
+preplace inst data_capture -pg 1 -lvl 5 -x 22363 -y -892 -defaultsOSRD
+preplace inst data_capture1 -pg 1 -lvl 5 -x 22363 -y -666 -defaultsOSRD
+preplace inst bit16_to_bit32_0 -pg 1 -lvl 3 -x 1610 -y 7876 -defaultsOSRD
+preplace inst din_mux_0 -pg 1 -lvl 1 -x 90 -y -1010 -defaultsOSRD
+preplace inst axi_gpio_0 -pg 1 -lvl 1 -x 90 -y -1280 -defaultsOSRD
+preplace inst OFDM_TRX -pg 1 -lvl 3 -x 1610 -y -1852 -defaultsOSRD
+preplace inst data_capture2 -pg 1 -lvl 4 -x 21603 -y -1410 -defaultsOSRD
+preplace inst OFDM_TRX|EQ_0 -pg 1 -lvl 9 -x 5190 -y -962 -defaultsOSRD
+preplace inst OFDM_TRX|channelEst_0 -pg 1 -lvl 8 -x 4680 -y -702 -defaultsOSRD
+preplace inst OFDM_TRX|cmpy_0 -pg 1 -lvl 8 -x 4680 -y -1802 -defaultsOSRD
+preplace inst OFDM_TRX|cmpy_1 -pg 1 -lvl 8 -x 4680 -y -1582 -defaultsOSRD
+preplace inst OFDM_TRX|div_gen_0 -pg 1 -lvl 8 -x 4680 -y -962 -defaultsOSRD
+preplace inst OFDM_TRX|div_gen_1 -pg 1 -lvl 8 -x 4680 -y -1312 -defaultsOSRD
+preplace inst OFDM_TRX|fft_1 -pg 1 -lvl 6 -x 3710 -y -732 -defaultsOSRD
+preplace inst OFDM_TRX|fft_time_sync_0 -pg 1 -lvl 5 -x 3280 -y -322 -defaultsOSRD
+preplace inst OFDM_TRX|ifft_1 -pg 1 -lvl 3 -x 2380 -y -442 -defaultsOSRD
+preplace inst OFDM_TRX|prbs7_generator_0 -pg 1 -lvl 1 -x 1640 -y -712 -defaultsOSRD
+preplace inst OFDM_TRX|prbs7_generator_1 -pg 1 -lvl 1 -x 1640 -y -592 -defaultsOSRD
+preplace inst OFDM_TRX|prbs7_generator_2 -pg 1 -lvl 1 -x 1640 -y -452 -defaultsOSRD
+preplace inst OFDM_TRX|prbs7_generator_3 -pg 1 -lvl 1 -x 1640 -y -302 -defaultsOSRD
+preplace inst OFDM_TRX|rx_fft_slice_0 -pg 1 -lvl 7 -x 4150 -y -682 -defaultsOSRD
+preplace inst OFDM_TRX|tx_gen_0 -pg 1 -lvl 2 -x 1960 -y -492 -defaultsOSRD
+preplace inst OFDM_TRX|tx_ifft_slice_0 -pg 1 -lvl 4 -x 2840 -y -482 -defaultsOSRD
+preplace inst OFDM_TRX|system_ila_0 -pg 1 -lvl 10 -x 5580 -y -342 -defaultsOSRD
+preplace inst OFDM_TRX|system_ila_1 -pg 1 -lvl 10 -x 5580 -y -722 -defaultsOSRD
+preplace inst OFDM_TRX|delay_correlation_0 -pg 1 -lvl 4 -x 2840 -y -252 -defaultsOSRD
+preplace netloc DC_gen_0_Dout 1 0 2 -210 -1090 390
+preplace netloc OFDM_TRX_ifft_dout_slice 1 0 4 -210 -550 800 -610 1320J -100 5820
+preplace netloc axi_gpio_0_gpio_io_o 1 0 2 -220 -1200 390
+preplace netloc bit16_to_bit32_0_dout 1 2 2 1340 10 5820
+preplace netloc clk_1 1 3 1 5830 -1410n
+preplace netloc din_I0_1 1 3 1 5850 -1370n
+preplace netloc din_Q0_1 1 3 1 5860 -1350n
+preplace netloc din_mux_0_dout 1 1 1 790 -1010n
+preplace netloc proc_sys_reset_0_peripheral_aresetn 1 1 4 770 -580 1300 -80 21413 -636 N
+preplace netloc rst_ps8_0_99M_peripheral_aresetn 1 0 5 -240 -670 700J -650 1250 -20 21403 -872 22243
+preplace netloc rstn_1 1 3 1 5840 -1390n
+preplace netloc usp_rf_data_converter_0_clk_adc0 1 0 5 -210 -500 740 -600 1210 -50 21423 -656 N
+preplace netloc usp_rf_data_converter_0_m00_axis_tdata 1 2 3 1240 -40 21453 -616 NJ
+preplace netloc usp_rf_data_converter_0_m01_axis_tdata 1 2 3 1230 -60 21443 -596 NJ
+preplace netloc usp_rf_data_converter_0_m02_axis_tdata 1 2 1 1200 -370n
+preplace netloc usp_rf_data_converter_0_m02_axis_tvalid 1 2 1 1260 -330n
+preplace netloc usp_rf_data_converter_0_m03_axis_tdata 1 2 1 1190 -290n
+preplace netloc usp_rf_data_converter_0_s00_axis_tready 1 1 2 810 -620 1340J
+preplace netloc xlconstant_0_dout 1 1 2 780 -640 1180
+preplace netloc zynq_ultra_ps_e_0_pl_clk0 1 0 5 -250 -520 720 -590 1270J -30 21393 -892 22263
+preplace netloc zynq_ultra_ps_e_0_pl_resetn0 1 0 2 -210 270 390
+preplace netloc reSync_1 1 0 3 NJ -240 400J -630 1330
+preplace netloc adc0_clk_1 1 0 2 NJ -510 750J
+preplace netloc adc2_clk_1 1 0 2 -280J -540 760J
+preplace netloc axi_smc_M00_AXI 1 4 1 21780 -912n
+preplace netloc axi_smc_M01_AXI 1 1 4 820 -570 1220J -10 N -10 21750
+preplace netloc axi_smc_M02_AXI 1 4 1 22253 -736n
+preplace netloc axi_smc_M03_AXI 1 4 1 22273 -716n
+preplace netloc axi_smc_M04_AXI 1 0 5 -230 -680 NJ -680 1310J 0 NJ 0 21760
+preplace netloc axi_smc_M05_AXI 1 3 2 21463 -1300 21770
+preplace netloc dac0_clk_1 1 0 2 -290J -290 710J
+preplace netloc dac2_clk_1 1 0 2 -300J -530 730J
+preplace netloc sysref_in_1 1 0 2 -330J -190 390J
+preplace netloc usp_rf_data_converter_0_vout00 1 2 4 NJ -90 21433 -430 NJ -430 N
+preplace netloc usp_rf_data_converter_0_vout20 1 2 4 NJ -70 21463 -410 NJ -410 N
+preplace netloc vin0_01_1 1 0 2 -320J -260 NJ
+preplace netloc vin0_23_1 1 0 2 -340J -250 410J
+preplace netloc vin2_01_1 1 0 2 -300J -490 420J
+preplace netloc vin2_23_1 1 0 2 -310J -210 390J
+preplace netloc zynq_ultra_ps_e_0_M_AXI_HPM0_FPD 1 1 3 820 390 NJ 390 5830
+preplace netloc OFDM_TRX|EQ_0_div_din0_A 1 7 3 4420 -562 NJ -562 5360
+preplace netloc OFDM_TRX|EQ_0_div_din0_B 1 7 3 4410 -552 NJ -552 5410
+preplace netloc OFDM_TRX|EQ_0_div_din1_A 1 7 3 4470 -1192 4890J -1212 5420
+preplace netloc OFDM_TRX|EQ_0_div_din1_B 1 7 3 4450 -1172 4910J -1192 5400
+preplace netloc OFDM_TRX|EQ_0_div_din_valid 1 7 3 4440 -572 NJ -572 5380
+preplace netloc OFDM_TRX|EQ_0_dout_I 1 9 2 5480 -912 5680J
+preplace netloc OFDM_TRX|EQ_0_dout_Q 1 9 2 5490 -902 5670J
+preplace netloc OFDM_TRX|EQ_0_dout_cnt 1 9 1 5450 -832n
+preplace netloc OFDM_TRX|EQ_0_dout_valid 1 9 1 5470 -892n
+preplace netloc OFDM_TRX|EQ_0_mul_din0_A 1 7 3 4460 -1182 NJ -1182 5390
+preplace netloc OFDM_TRX|EQ_0_mul_din0_B 1 7 3 4430 -1162 NJ -1162 5380
+preplace netloc OFDM_TRX|EQ_0_mul_din1_A 1 7 3 4410 -1142 4900J -1202 5410
+preplace netloc OFDM_TRX|EQ_0_mul_din1_B 1 7 3 4420 -1152 NJ -1152 5370
+preplace netloc OFDM_TRX|EQ_0_mul_din_valid 1 7 3 4470 -1922 NJ -1922 5360
+preplace netloc OFDM_TRX|Net 1 0 4 NJ -382 1760J -272 NJ -272 2590
+preplace netloc OFDM_TRX|channelEst_0_dout_I 1 8 2 4950 -742 NJ
+preplace netloc OFDM_TRX|channelEst_0_dout_I_ch 1 8 2 4980 -702 NJ
+preplace netloc OFDM_TRX|channelEst_0_dout_Q 1 8 2 4970 -722 NJ
+preplace netloc OFDM_TRX|channelEst_0_dout_Q_ch 1 8 2 5010 -682 NJ
+preplace netloc OFDM_TRX|channelEst_0_dout_cnt 1 8 2 5020 -642 NJ
+preplace netloc OFDM_TRX|channelEst_0_dout_valid 1 8 2 4940 -762 NJ
+preplace netloc OFDM_TRX|channelEst_0_symbol_index_det 1 8 2 4890 -632 5450J
+preplace netloc OFDM_TRX|cmpy_0_m_axis_dout_tdata 1 8 1 5000 -1802n
+preplace netloc OFDM_TRX|cmpy_0_m_axis_dout_tvalid 1 8 1 4990 -1782n
+preplace netloc OFDM_TRX|cmpy_1_m_axis_dout_tdata 1 8 1 4960 -1572n
+preplace netloc OFDM_TRX|delay_correlation_0_frame_start 1 4 6 3080 -192 3460J -202 NJ -202 NJ -202 NJ -202 5390
+preplace netloc OFDM_TRX|delay_correlation_0_moving_avg_acc_abs_appr 1 4 6 3060J -172 3470J -192 NJ -192 NJ -192 NJ -192 5420
+preplace netloc OFDM_TRX|div_gen_0_m_axis_dout_tdata 1 8 1 4900 -962n
+preplace netloc OFDM_TRX|div_gen_0_m_axis_dout_tvalid 1 8 1 4890 -942n
+preplace netloc OFDM_TRX|div_gen_1_m_axis_dout_tdata 1 8 1 4930 -1302n
+preplace netloc OFDM_TRX|fft_1_m_axis_data_tdata 1 6 1 3930 -812n
+preplace netloc OFDM_TRX|fft_1_m_axis_data_tlast 1 4 3 3100 -142 NJ -142 3920
+preplace netloc OFDM_TRX|fft_1_m_axis_data_tvalid 1 6 2 3960 -772 4350J
+preplace netloc OFDM_TRX|fft_1_s_axis_data_tready 1 4 2 3100 -752 NJ
+preplace netloc OFDM_TRX|fft_time_sync_0_fft_din 1 5 5 3500 -362 NJ -362 NJ -362 NJ -362 NJ
+preplace netloc OFDM_TRX|fft_time_sync_0_fft_din_I_16bit 1 5 5 3490 -342 NJ -342 NJ -342 NJ -342 NJ
+preplace netloc OFDM_TRX|fft_time_sync_0_fft_din_Q_16bit 1 5 5 3500 -322 NJ -322 NJ -322 NJ -322 NJ
+preplace netloc OFDM_TRX|fft_time_sync_0_fft_din_last 1 5 1 3470 -772n
+preplace netloc OFDM_TRX|fft_time_sync_0_fft_din_valid 1 5 5 3480 -382 NJ -382 NJ -382 NJ -382 NJ
+preplace netloc OFDM_TRX|fft_time_sync_0_symbol_index_FD 1 5 5 3460 -902 NJ -902 4340 -842 4900J -622 NJ
+preplace netloc OFDM_TRX|ifft_1_m_axis_data_tdata 1 3 1 2610 -522n
+preplace netloc OFDM_TRX|ifft_1_m_axis_data_tlast 1 3 1 2630 -502n
+preplace netloc OFDM_TRX|ifft_1_m_axis_data_tvalid 1 3 1 N -462
+preplace netloc OFDM_TRX|prbs7_generator_0_prbs_out 1 1 1 1810 -712n
+preplace netloc OFDM_TRX|prbs7_generator_1_prbs_out 1 1 1 1800 -592n
+preplace netloc OFDM_TRX|prbs7_generator_2_prbs_out 1 1 1 1760 -472n
+preplace netloc OFDM_TRX|prbs7_generator_3_prbs_out 1 1 1 1800 -452n
+preplace netloc OFDM_TRX|rf_din_1 1 0 10 NJ -222 NJ -222 NJ -222 2650 -132 3070 -132 3500J -182 NJ -182 NJ -182 NJ -182 5430
+preplace netloc OFDM_TRX|rf_din_valid_1 1 0 5 NJ -202 NJ -202 NJ -202 2590 -142 3090J
+preplace netloc OFDM_TRX|rx_fft_slice_0_fft_dout_cnt 1 7 1 4370 -672n
+preplace netloc OFDM_TRX|rx_fft_slice_0_fft_dout_ready 1 6 2 3940 -782 4330
+preplace netloc OFDM_TRX|rx_fft_slice_0_fft_dout_slice_I_16bit 1 7 1 4350 -712n
+preplace netloc OFDM_TRX|rx_fft_slice_0_fft_dout_slice_Q_16bit 1 7 1 4360 -692n
+preplace netloc OFDM_TRX|sys_clk1_1 1 0 11 1500 -212 1780 -352 2170 -282 2600 -602 3080 -652 3490 -892 3970 -892 4400 -1132 5020 -1172 5460 -942 NJ
+preplace netloc OFDM_TRX|sys_rst_n1_1 1 0 11 1510 -232 1790 -252 NJ -252 2620 -612 3070 -912 NJ -912 3950 -832 4390 -832 4920 -772 5440J -922 NJ
+preplace netloc OFDM_TRX|tb_top_0_fft_start 1 4 6 NJ -512 NJ -512 NJ -512 NJ -512 NJ -512 5450
+preplace netloc OFDM_TRX|tx_gen_0_cfg_fft1 1 2 4 2110 -692 NJ -692 NJ -692 NJ
+preplace netloc OFDM_TRX|tx_gen_0_cfg_ifft 1 2 1 2150 -542n
+preplace netloc OFDM_TRX|tx_gen_0_cfg_valid 1 2 4 2170 -672 NJ -672 NJ -672 NJ
+preplace netloc OFDM_TRX|tx_gen_0_cp_len 1 2 2 2110 -262 2640
+preplace netloc OFDM_TRX|tx_gen_0_ifft_din 1 2 1 N -502
+preplace netloc OFDM_TRX|tx_gen_0_ifft_din_last 1 2 1 2140 -482n
+preplace netloc OFDM_TRX|tx_gen_0_ifft_din_valid 1 2 1 2130 -482n
+preplace netloc OFDM_TRX|tx_gen_0_ifft_dout_slice 1 4 7 3030 -542 NJ -542 NJ -542 NJ -542 NJ -542 5430J -962 NJ
+preplace netloc OFDM_TRX|tx_gen_0_tx_pattern0 1 2 6 2120J -922 NJ -922 NJ -922 NJ -922 NJ -922 4380
+preplace netloc OFDM_TRX|tx_ifft_slice_0_ifft_dout_I_16bit 1 4 6 NJ -492 NJ -492 NJ -492 NJ -492 NJ -492 5430
+preplace netloc OFDM_TRX|tx_ifft_slice_0_ifft_dout_Q_16bit 1 4 6 3030J -482 NJ -482 NJ -482 NJ -482 NJ -482 5420
+preplace netloc OFDM_TRX|tx_ifft_slice_0_ifft_dout_cnt 1 4 6 3060J -462 NJ -462 NJ -462 NJ -462 NJ -462 5410
+preplace netloc OFDM_TRX|tx_ifft_slice_0_ifft_symbol_index 1 4 6 3090 -452 NJ -452 NJ -452 NJ -452 NJ -452 5370
+preplace netloc OFDM_TRX|xfft_0_s_axis_data_tready 1 1 2 1810 -362 2160
+preplace netloc OFDM_TRX|delay_correlation_0_max_peak 1 4 6 3040 -152 NJ -152 NJ -152 NJ -152 NJ -152 5450J
+preplace netloc OFDM_TRX|delay_correlation_0_max_index 1 4 6 3030 -162 NJ -162 NJ -162 NJ -162 NJ -162 5470J
+preplace netloc OFDM_TRX|reSync_1 1 0 10 1520 -192 1810J -242 NJ -242 2650J -362 3040 -472 N -472 N -472 N -472 N -472 5400
+preplace netloc OFDM_TRX|delay_correlation_0_state_out 1 4 6 3050J -182 3490J -172 NJ -172 NJ -172 NJ -172 5490
+levelinfo -pg 1 -360 90 1000 1610 21603 22363 22490
+levelinfo -hier OFDM_TRX * 1640 1960 2380 2840 3280 3710 4150 4680 5190 5580 *
+pagesize -pg 1 -db -bbox -sgen -480 -4630 22590 7950
+pagesize -hier OFDM_TRX -db -bbox -sgen 1470 -1932 5710 -122
+"
+}
+{
+   "da_axi4_cnt":"8",
+   "da_board_cnt":"2",
+   "da_bram_cntlr_cnt":"1",
+   "da_clkrst_cnt":"1",
+   "da_rf_converter_usp_cnt":"2",
+   "da_zynq_ultra_ps_e_cnt":"1"
+}

@@ -1,0 +1,7 @@
+{
+  "fingerprint": "0x101000016010407",
+  "matches_compiled_model_target": true,
+  "source": "hardware/ofdm_dpu_project/project_3.gen/sources_1/bd/design_1/ip/design_1_DPUCZDX8G_1_0/arch.json",
+  "source_sha256": "4404a8c71b5738d1df15a53db508811ac4d8fbce38effe448f6c78bbc9c8ec74",
+  "scope": "Vivado-generated architecture descriptor after DPU synthesis; physical register read and model execution still required"
+}

@@ -1,0 +1,8 @@
+{
+    "lib": "libvart-dpu-runner.so",
+    "filename": "yolo26_person.xmodel",
+    "kernel": [
+        "subgraph_YoloRawHeadWrapper__YoloRawHeadWrapper_C3k2_model__Sequential_model__C3k2_10__C3k_m__ModuleList_0__Conv_cv1__Conv2d_conv__ret_139"
+    ],
+    "target": "DPUCZDX8G_ISA1_B4096_0101000016010407"
+}

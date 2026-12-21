@@ -1,0 +1,45 @@
+{
+  "compiled_model_sha256": "e29c6890e0fdc976d718e52a75e094104f0ef9c8c06a5c0b10c76f99aed00568",
+  "source_checkpoint_sha256": "9e24a99152d5ccd4d1c790ef63704c6040bac44bd15c0699b9302dc7afff8aef",
+  "compiler": "Vitis AI3.5 official CPU image",
+  "calibration_images": 200,
+  "precision": "INT8",
+  "dpu_subgraphs": 1,
+  "CPU_subgraphs": "6 fix2float only; explicitly handled by Python",
+  "reference_hardware": [
+    {
+      "name": "/DPUCZDX8G_1",
+      "type": "DPUCZDX8G",
+      "clock_parameters": {
+        "S_AXI_FREQ_MHZ": "300",
+        "M_AXI_FREQ_MHZ": "300",
+        "ARCH_HP_BW": "3",
+        "ARCH_DATA_BW": "1",
+        "ARCH_IMG_BKGRP": "2",
+        "ARCH_PP": "8",
+        "ARCH_ICP": "16",
+        "ARCH_OCP": "16",
+        "FREQ_HZ": "300000000"
+      }
+    },
+    {
+      "name": "/DPUCZDX8G_2",
+      "type": "DPUCZDX8G",
+      "clock_parameters": {
+        "S_AXI_FREQ_MHZ": "300",
+        "M_AXI_FREQ_MHZ": "300",
+        "ARCH_HP_BW": "3",
+        "ARCH_DATA_BW": "1",
+        "ARCH_IMG_BKGRP": "2",
+        "ARCH_PP": "8",
+        "ARCH_ICP": "16",
+        "ARCH_OCP": "16",
+        "FREQ_HZ": "300000000"
+      }
+    }
+  ],
+  "execution_verified": true,
+  "evidence": "results/dpu_course_6images_100/{benchmark,observations}.json",
+  "scope": "Real VART runner on RFSoC B4096 overlay, 100 samples over6 images, separate OFDM overlay",
+  "input_layout": "C-contiguous NHWC int8; prior noncontiguous-buffer run retained as rejected evidence"
+}

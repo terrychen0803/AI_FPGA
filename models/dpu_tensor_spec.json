@@ -1,0 +1,67 @@
+{
+  "input_fix_point": 6,
+  "input_buffer_layout": "C-contiguous NHWC int8",
+  "outputs": [
+    {
+      "name": "YoloRawHeadWrapper__YoloRawHeadWrapper_Sequential_model__Sequential_model__Detect_23__ModuleList_one2one_cv2__ModuleList_0__Conv2d_2__ret_319_fix",
+      "shape": [
+        1,
+        80,
+        80,
+        4
+      ],
+      "scale": 0.125
+    },
+    {
+      "name": "YoloRawHeadWrapper__YoloRawHeadWrapper_Sequential_model__Sequential_model__Detect_23__ModuleList_one2one_cv2__ModuleList_1__Conv2d_2__ret_335_fix",
+      "shape": [
+        1,
+        40,
+        40,
+        4
+      ],
+      "scale": 0.125
+    },
+    {
+      "name": "YoloRawHeadWrapper__YoloRawHeadWrapper_Sequential_model__Sequential_model__Detect_23__ModuleList_one2one_cv2__ModuleList_2__Conv2d_2__ret_351_fix",
+      "shape": [
+        1,
+        20,
+        20,
+        4
+      ],
+      "scale": 0.125
+    },
+    {
+      "name": "YoloRawHeadWrapper__YoloRawHeadWrapper_Sequential_model__Sequential_model__Detect_23__ModuleList_one2one_cv3__ModuleList_0__Conv2d_2__ret_329_fix",
+      "shape": [
+        1,
+        80,
+        80,
+        1
+      ],
+      "scale": 0.25
+    },
+    {
+      "name": "YoloRawHeadWrapper__YoloRawHeadWrapper_Sequential_model__Sequential_model__Detect_23__ModuleList_one2one_cv3__ModuleList_1__Conv2d_2__ret_345_fix",
+      "shape": [
+        1,
+        40,
+        40,
+        1
+      ],
+      "scale": 1.0
+    },
+    {
+      "name": "YoloRawHeadWrapper__YoloRawHeadWrapper_Sequential_model__Sequential_model__Detect_23__ModuleList_one2one_cv3__ModuleList_2__Conv2d_2__ret_fix",
+      "shape": [
+        1,
+        20,
+        20,
+        1
+      ],
+      "scale": 1.0
+    }
+  ],
+  "subgraph_count": 1
+}

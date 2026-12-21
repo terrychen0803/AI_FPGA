@@ -1,0 +1,15 @@
+{
+  "source": "User-supplied course calibration zip",
+  "selection": [
+    "val_images/CrowdHuman/images/val/273271,151210003c437b07.jpg",
+    "val_images/CrowdHuman/images/val/273271,1bb16000e7a389a3.jpg",
+    "val_images/CrowdHuman/images/val/273271,1da8500031927201.jpg",
+    "val_images/CrowdHuman/images/val/273271,212ef000505c8286.jpg",
+    "val_images/CrowdHuman/images/val/273271,222c700034b1892f.jpg"
+  ],
+  "not_accuracy_validation": "No ground-truth evaluation; calibration/demo images only",
+  "bus.jpg": {
+    "url": "https://raw.githubusercontent.com/ultralytics/ultralytics/main/ultralytics/assets/bus.jpg",
+    "purpose": "Fixed street-scene pedestrian demo; no accuracy certification"
+  }
+}

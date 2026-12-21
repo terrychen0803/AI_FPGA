@@ -1,0 +1,81 @@
+{
+  "version": 6,
+  "ofdm_sample_rate_hz": 600000,
+  "converter_complex_rate_hz": 307200000,
+  "rate_change": 512,
+  "nominal_data_bandwidth_hz": 309375,
+  "nominal_pilot_inclusive_bandwidth_hz": 328125,
+  "tx_gain_default": 1,
+  "rx_cic_digital_gain": 128,
+  "raw_fullrate_bit": 11,
+  "timing_control": {
+    "base": "0xA0000000",
+    "signed_advance_bits": [
+      7,
+      0
+    ],
+    "known_payload_bit": 8,
+    "range": [
+      -60,
+      60
+    ]
+  },
+  "eq_snapshot_words": 1024,
+  "raw_snapshot_words": 1024,
+  "raw_default": "post-CIC ADC C",
+  "tx_gain_control": {
+    "bits": [
+      10,
+      9
+    ],
+    "shifts": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "saturating": true
+  },
+  "profile": "antenna narrowband; RFcentre500MHz; reduced throughput; RXgain may clip strong wiredsignals",
+  "application_payload": {
+    "enabled_bit": 12,
+    "pre_ifft_shift_bits": [
+      14,
+      13
+    ],
+    "bytes": 16,
+    "words_base": 4,
+    "generation_offset": 20,
+    "ack_offset": 24,
+    "padding_nibble": 0,
+    "word_order": "big-endian uint32 numeric values"
+  },
+  "dpu_coexist": {
+    "compute_units": 1,
+    "control_base": "0x80010000",
+    "interrupt_controller_base": "0x80000000",
+    "interrupt_id": 1,
+    "irq_path": {
+      "topology": "direct_ps_irq1",
+      "gic_id": 136,
+      "dt_spi": 104
+    },
+    "memory_argument_tags": {
+      "3": "HP0",
+      "4": "HP0",
+      "5": "HP2",
+      "6": "HP2",
+      "7": "HP2",
+      "8": "HP2",
+      "9": "HP3",
+      "10": "HP3",
+      "11": "HP3",
+      "12": "HP3"
+    },
+    "firmware": "overlay/lab7.xclbin",
+    "runtime_execution_verified": false,
+    "reuse_loaded_overlay_supported": true,
+    "expected_fingerprint": "0x101000016010407",
+    "build_workflow": "Vitis 2024.2 v++ hardware link"
+  }
+}
