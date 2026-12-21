@@ -14,4 +14,4 @@ The repository now includes the engineering source, the exact measured release, 
 
 See [BUILD_AND_DEPLOY.md](BUILD_AND_DEPLOY.md) for exact commands and limitations, [PHY_SPECIFICATION.md](PHY_SPECIFICATION.md) and [AI_MODEL_SPECIFICATION.md](AI_MODEL_SPECIFICATION.md) for parameters. The local 12 GB hardware build caches and generated intermediate runs are unnecessary for the archived XSA + XO link flow.
 
-Validation completed in the expanded repository: artifact hashes, split-platform reconstruction, source file references, script syntax, static packaging audit (on exact original XCLBIN/XSA). Full new hardware build, cold SD provisioning, and independent remote RF receiver validation remain unverified.
+Validation completed in the expanded repository: artifact hashes, split-platform reconstruction, source file references, script syntax, static packaging audit (on exact original XCLBIN/XSA). The original course images were restored by hash and Vivado opened the copied project/BD successfully. See [BUILD_VALIDATION.md](BUILD_VALIDATION.md). Full new hardware build, cold SD provisioning, and independent remote RF receiver validation remain unverified.

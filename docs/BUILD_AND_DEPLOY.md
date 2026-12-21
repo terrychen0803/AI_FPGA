@@ -29,7 +29,7 @@ For modifying the base platform, open `hardware/ofdm_ross_platform_csa_lpd_irqfi
 vivado -mode batch -source hardware/ross_recovery/export_csa_lpd_irqfix.tcl
 ```
 
-This regenerates the platform XSA from the source project. Historical Tcl files are included for engineering provenance; many retain original workstation paths. The portable entry points above have static validation but no fresh full Vivado run. The archived XSA is the reliable input for the current link recipe.
+This regenerates the platform XSA from the source project. Vivado 2024.2 successfully opened the portable project and BD in a fresh temporary location; see [BUILD_VALIDATION.md](BUILD_VALIDATION.md) for the exact checks and warnings. Historical Tcl files are included for engineering provenance; many retain original workstation paths. The portable entry points above have static validation but no fresh full Vivado run. The archived XSA is the reliable input for the current link recipe.
 
 DPU kernel directory includes original packaging Tcl, XML, configuration header and the tested XO. The upstream encrypted DPUCZDX8G TRD 2022.1 distribution is supplied by AMD; obtain through licensed AMD distribution when rebuilding the XO. The existing generated XO avoids that download for the normal hardware-link path. DPU configuration source is [DPU-PYNQ](https://github.com/Xilinx/DPU-PYNQ) commit `b2e018e8a6e4b93a1d793e02aa4c58ebd9d0f143`. Use matching packaging scripts and configuration in `hardware/dpu_kernel_pack`.
 
