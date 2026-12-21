@@ -1,0 +1,5 @@
+PASS: routed setup/hold, bus skew, ACK structure, DRC without Error/Critical Warning
+BIT_SHA256=0b9f3a664f8700898a5445dbce12b8a2e1ffe5b8bbd9f75ee1d2df9a541fb4d1
+PROJECT=/home/icclz1/FPGA_class/edge_ai_traffic/hardware/batch_work/native_225/tmp/link/vivado/vpl/prj/prj.xpr
+BITSTREAM=/home/icclz1/FPGA_class/edge_ai_traffic/hardware/batch_work/native_225/tmp/link/vivado/vpl/prj/prj.runs/impl_1/design_1_wrapper.bit
+CDC report requires review; hardware runtime not yet verified.

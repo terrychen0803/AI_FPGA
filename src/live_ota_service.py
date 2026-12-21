@@ -4,6 +4,7 @@ import argparse
 import base64
 import json
 import os
+import queue
 import shlex
 import subprocess
 import threading
@@ -15,7 +16,7 @@ from pathlib import Path
 
 from analyze_application_rf import analyze
 from export_received_records import export
-from payload import decode
+from payload import decode, live_records, LIVE_OBJECT_SLOTS
 
 ROOT = Path(__file__).resolve().parents[1]
 REMOTE = '/home/xilinx/fpga_class/edge_ai_traffic'
@@ -23,6 +24,9 @@ HOST = 'xilinx@' + os.environ.get('RFSOC_HOST','192.168.3.1')
 PYNQ = '/usr/local/share/pynq-venv/bin/python'
 IMAGES = ['bus.jpg', *(f'traffic_{i:02d}.jpg' for i in range(1, 6))]
 SSH = ['ssh', '-o', 'BatchMode=yes', '-o', 'ConnectTimeout=8', HOST]
+# Reuse one connection for the short per-job commands and file copies.
+MUX = ['-o', 'ControlMaster=auto', '-o', 'ControlPersist=600',
+       '-o', f'ControlPath=/run/user/{os.getuid()}/rfsoc-live-%C']
 LOCK = threading.Lock()
 STATE = {'status': 'idle', 'message': 'Ready for live inference'}
 ACTIVE = None
@@ -35,15 +39,15 @@ def update(**kwargs):
 
 def get_state():
     with LOCK:
-        return dict(STATE)
+        return dict(STATE, hardware_ready=bool(WORKER and WORKER.process.poll() is None))
 
 
 def ssh(args, **kw):
-    return subprocess.run(SSH + [shlex.join(args)], check=True, **kw)
+    return subprocess.run(SSH[:-1] + MUX + [HOST, shlex.join(args)], check=True, **kw)
 
 
 def sync(source, destination):
-    subprocess.run(['rsync', '-a', '-e', 'ssh -o BatchMode=yes -o ConnectTimeout=8',
+    subprocess.run(['rsync', '-a', '-e', 'ssh -o BatchMode=yes -o ConnectTimeout=8 ' + ' '.join(MUX),
                     source, destination], check=True, timeout=90)
 
 
@@ -51,23 +55,101 @@ def json_file(path):
     return json.loads(path.read_text())
 
 
-def run_job(job, backend, image, count):
-    global ACTIVE
+class BoardWorker:
+    def __init__(self):
+        args = ['sudo', '-n', 'env', 'BOARD=RFSoC4x2', 'XILINX_XRT=/usr',
+                'RFSOC_LIVE_RUNTIME=' + os.environ.get('RFSOC_LIVE_RUNTIME', 'coexist_vitis2024_2_csa_lpd_irqfix'),
+                PYNQ, REMOTE + '/src/run_live_ota_board.py']
+        self.process = subprocess.Popen(
+            SSH[:-1] + ['-o', 'ServerAliveInterval=5', '-o', 'ServerAliveCountMax=3',
+                        HOST, shlex.join(args)],
+            stdin=subprocess.PIPE, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True)
+        self.lines = queue.Queue()
+        threading.Thread(target=self.read, daemon=True).start()
+
+    def read(self):
+        for line in self.process.stdout:
+            self.lines.put(line)
+        self.lines.put(None)
+
+    def next_line(self, deadline):
+        try:
+            line = self.lines.get(timeout=max(0, deadline - time.monotonic()))
+        except queue.Empty as exc:
+            raise RuntimeError('Board worker response timed out') from exc
+        if line is None:
+            raise RuntimeError('Board worker exited')
+        return line
+
+    def send(self, args):
+        self.process.stdin.write(json.dumps(args) + '\n')
+        self.process.stdin.flush()
+
+    def close(self):
+        if self.process.poll() is None:
+            self.process.stdin.close()
+            try:
+                self.process.wait(timeout=5)
+            except subprocess.TimeoutExpired:
+                self.process.terminate()
+
+
+WORKER = None
+
+
+def initialize():
+    global WORKER, ACTIVE
+    with LOCK:
+        if ACTIVE is not None:
+            raise RuntimeError('Board busy')
+        if WORKER and WORKER.process.poll() is None:
+            return dict(STATE)
+        ACTIVE = 'init'
+        STATE.update(status='initializing', message='Initializing hardware', hardware_ready=False)
+    worker = None
+    try:
+        worker = BoardWorker()
+        deadline = time.monotonic() + 45
+        with (ROOT/'results/live_worker_init.log').open('w') as log:
+            while True:
+                line = worker.next_line(deadline)
+                log.write(line)
+                try:
+                    event = json.loads(line)
+                except ValueError:
+                    continue
+                if isinstance(event, dict) and event.get('event') == 'ready':
+                    break
+        WORKER = worker
+        update(status='idle', message='Hardware ready', hardware_ready=True, transport=event.get('transport'))
+    except Exception as exc:
+        if worker:
+            worker.close()
+        update(status='error', message=f'Initialization failed: {exc}', hardware_ready=False)
+    finally:
+        with LOCK:
+            ACTIVE = None
+    return get_state()
+
+
+def run_job(job, backend, image, count, reference_snapshots):
+    global ACTIVE, WORKER
     out = ROOT / 'results' / job
-    out.mkdir(parents=True)
+    out.mkdir()
     remote = REMOTE + '/results/' + job
     start = time.monotonic()
     board = None
     try:
-        cmd = ['sudo', '-n', 'timeout', '--signal=TERM', '--kill-after=20', '240s',
-               'env', 'BOARD=RFSoC4x2', 'XILINX_XRT=/usr', PYNQ,
-               REMOTE + '/src/run_live_ota_board.py', '--backend', backend,
-               '--image', image, '--count', str(count), '--out', remote]
-        board = subprocess.Popen(SSH + [shlex.join(cmd)], stdout=subprocess.PIPE,
-                                 stderr=subprocess.STDOUT, text=True)
+        board = WORKER
+        board.send(['--backend', backend, '--image', image, '--count', str(count),
+                    '--out', remote, '--reference-snapshots', str(reference_snapshots)])
+        deadline = time.monotonic() + 225
         frames = []
+        groups = {}
+        planned = []
         with (out / 'board.log').open('w') as log:
-            for line in board.stdout:
+            while True:
+                line = board.next_line(deadline)
                 log.write(line)
                 log.flush()
                 try:
@@ -75,12 +157,16 @@ def run_job(job, backend, image, count):
                 except ValueError:
                     continue
                 phase = event.get('event')
+                if phase == 'finished':
+                    if not event.get('completed'):
+                        raise RuntimeError(event.get('error', 'Board job failed'))
+                    break
                 if phase == 'guard':
-                    update(status='checking', message='確認已載入 FPGA 與 DAC 狀態')
+                    update(status='checking', message='Checking FPGA and DAC')
                 elif phase == 'inference':
-                    update(status='inference', message='YOLO26 實板推論中')
+                    update(status='inference', message='YOLO26 inference')
                 elif phase == 'host_inference':
-                    update(status='inference',message='RFSoC → Host · GPU 推論中')
+                    update(status='inference',message='RFSoC → Host · GPU inference')
                     # Fetch the selected source images from the board, not from a prior observation.
                     gpu_inputs=out/'gpu_inputs'
                     gpu_inputs.mkdir()
@@ -108,57 +194,76 @@ def run_job(job, backend, image, count):
                     ssh(['sudo','-n','mv',temporary,remote+'/inference'],timeout=15)
                 elif phase == 'preflight':
                     observation = event['observation']
-                    update(status='preflight', message='辨識完成 · OFDM 封包檢查',
+                    update(status='preflight', message='Preparing OFDM records',
                            observation=observation)
-                    (out / 'observation.json').write_text(json.dumps(event['observations']))
+                    observations = event['observations']
+                    planned = live_records(observations)
+                    for item in planned:
+                        index = item['sequence'] // LIVE_OBJECT_SLOTS
+                        group = groups.setdefault(index, dict(observation=observations[index], received_objects=[],
+                                                             payloads=[], attempts=0, expected=0, iq=[]))
+                        group['expected'] += 1
+                    deadline = max(deadline, time.monotonic() + 80 + len(planned) * 4)
+                    (out / 'observation.json').write_text(json.dumps(planned))
                     subprocess.run([sys.executable, str(ROOT / 'src/prepare_tx_records.py'),
                                     str(out / 'observation.json'), '--out', str(out / 'tx_records.json'),
-                                    '--whitening'], check=True, timeout=30)
+                                    '--whitening'], check=True, timeout=max(30, len(planned)))
                     temporary = REMOTE + '/inputs/' + job + '.json'
                     sync(str(out / 'tx_records.json'), HOST + ':' + temporary)
                     ssh(['sudo', '-n', 'mv', temporary, remote + '/tx_records.json'], timeout=10)
                 elif phase == 'rf':
-                    update(status='rf', message='OFDM 校準與實際 RF 傳輸中')
+                    update(status='rf', message='RF acquisition and transmission')
                 elif phase == 'rf_stage':
                     if event['stage']=='rf_initialized':
-                        update(status='rf', message='RF 已啟動 · Reference 品質檢查', rf_initializations=1)
+                        update(status='rf', message='Checking reference signal', rf_initializations=1)
                     elif event['stage']=='reference_retry':
-                        update(status='rf', message=f"Reference 重新校準／檢查 {event['attempt']} · RF 保持運作", rf_initializations=1)
+                        update(status='rf', message=f"Reference check {event['attempt']} · RF active", rf_initializations=1)
                 elif phase == 'record':
                     record = event['record']
                     expected = record['expected_payload_hex']
                     matches = [rec for snap in record['snapshots'] for rec in snap['records']
                                if rec['payload_hex'] == expected]
                     rx = decode(bytes.fromhex(matches[0]['payload_hex'])) if matches else None
-                    frames.append({'observation':record['model_observation'],'received':rx,
-                                   'payload':expected if rx else None,'success':bool(rx)})
-                    update(status='rf', message=f"RF 連續傳輸 · {event['completed']}/{count} 筆",
-                           frames=list(frames),
-                           observation=record['model_observation'],
+                    index = (rx['sequence'] if rx else record['sequence']) // LIVE_OBJECT_SLOTS
+                    group = groups[index]
+                    group['attempts'] += 1
+                    if rx:
+                        rx['object_index'] = rx['sequence'] % LIVE_OBJECT_SLOTS
+                        group['received_objects'].append(rx)
+                        group['payloads'].append(expected)
+                        if get_state().get('first_crc_s') is None:
+                            update(first_crc_s=time.monotonic()-start)
+                    group['iq'].extend(event.get('iq', [])[:360])
+                    if group['attempts'] == group['expected']:
+                        frames.append(dict(group, received=next(iter(group['received_objects']), None),
+                                           payload=next(iter(group['payloads']), None),
+                                           success=len(group['received_objects']) == group['expected'],
+                                           iq=group['iq'][:1600]))
+                    update(status='rf', message=f"Transmitting · {event['completed']}/{len(planned)} records",
+                           frames=list(frames), observation=group['observation'],
                            latest_received=rx, latest_payload=expected if rx else None,
-                           completed_records=event['completed'])
+                           completed_records=len(frames))
                 elif phase == 'processing':
-                    update(status='processing', message='RF 已接收 · 檢查 CRC、EVM、BER')
-        board.wait(timeout=25)
+                    update(status='processing', message='Verifying CRC、EVM、BER')
         sync(HOST + ':' + remote + '/', str(out) + '/')
         proof = json_file(out / 'live_board_summary.json')
-        if board.returncode or not proof['completed'] or not proof['dac_off'] or not proof['boot_id_unchanged']:
+        if not proof['completed'] or not proof['dac_off'] or not proof['boot_id_unchanged']:
             raise RuntimeError(proof.get('error') or 'Board session failed; inspect board.log')
         rf = out / 'rf'
         if not (rf/'records.json').exists() and proof.get('stopped'):
-            update(status='stopped', message='已停止 · DAC OFF', result={'dac_off':True})
+            update(status='stopped', message='Stopped · DAC OFF', result={'dac_off':True})
             return
         stats = export(rf)
         metrics = analyze(rf)
         observations = json_file(out / 'inference/observations.json')
         received = json_file(rf / 'received_records.json')
-        expected_payloads = {observation['payload_hex'] for observation in observations}
+        expected_payloads = {record['payload_hex'] for record in planned}
         matches = {record['payload_hex']: record for record in received if record['payload_hex'] in expected_payloads}
         sent = json_file(rf/'records.json')
-        if not matches or stats['unexpected_crc_valid_records'] or (not proof.get('stopped') and len(matches)!=count):
+        if not matches or stats['unexpected_crc_valid_records'] or (not proof.get('stopped') and len(matches)!=len(planned)):
             raise RuntimeError('Not all RF payloads were received exactly')
-        last = next(observation for observation in reversed(observations) if observation['payload_hex'] in matches)
-        actual = matches[last['payload_hex']]
+        actual = next(matches[r['payload_hex']] for r in reversed(planned) if r['payload_hex'] in matches)
+        last = observations[actual['sequence'] // LIVE_OBJECT_SLOTS]
         activity = [json.loads(line) for line in (rf/'rf_activity.jsonl').read_text().splitlines()]
         initialized = sum(x['event']=='rf_initialized' for x in activity)
         stopped = sum(x['event']=='rf_stopped' for x in activity)
@@ -174,47 +279,59 @@ def run_job(job, backend, image, count):
             'reference': json_file(rf / 'reference_gate.json'),
             'timing': json_file(out / 'inference/timings.json')[last['sequence']],
             'records':len(matches),'requested':count,'transmitted':len(sent),
-            'rf_initializations':initialized,'rf_stops':stopped,
+            'images_delivered':sum(f['success'] for f in frames),
+            'rf_initializations':initialized+proof.get('rf_restarts',0),'rf_stops':stopped+proof.get('rf_restarts',0),
             'reference_retries':sum(x['event']=='reference_retry' for x in activity),
             'elapsed_s': time.monotonic() - start,
+            'first_crc_s': get_state().get('first_crc_s'),
+            'transport': get_state().get('transport'),
             'dac_off': proof['dac_off'],
             'boot_id': proof['boot_id'],
             'constellation': 'data:image/png;base64,' + base64.b64encode((rf / 'application_constellation.png').read_bytes()).decode(),
         }
+        (out / 'live_frames.json').write_text(json.dumps(frames))
         (out / 'live_result.json').write_text(json.dumps(result, indent=2))
-        update(status='stopped' if proof.get('stopped') else 'complete', message=f'實板傳輸完成 · {len(matches)}/{len(sent)} CRC PASS · DAC OFF', result=result, frames=frames)
+        update(status='stopped' if proof.get('stopped') else 'complete', message=f'Transmission complete · {len(matches)}/{len(sent)} CRC PASS · DAC OFF', result=result, frames=frames)
     except Exception as exc:
-        if board is not None and board.poll() is None:
+        if board is not None:
             try:
-                ssh(['sudo', '-n', 'touch', remote + '/cancel'], timeout=10)
-                board.wait(timeout=30)
+                ssh(['sudo', '-n', 'touch', remote + '/cancel'], timeout=8)
             except Exception:
-                board.terminate()
+                pass
+            board.close()
+            WORKER = None
+            update(hardware_ready=False)
         # Preserve any captured error diagnostics if available.
         try:
             sync(HOST + ':' + remote + '/', str(out) + '/')
         except Exception:
             pass
         (out / 'host_error.txt').write_text(repr(exc))
-        update(status='error', message=f'實板工作失敗：{exc}')
+        update(status='error', message=f'Job failed: {exc}')
     finally:
         with LOCK:
             ACTIVE = None
 
 
-def start_job(backend, image, count):
+def start_job(backend, image, count, reference_snapshots=24):
     global ACTIVE
     if backend not in ('arm', 'dpu', 'gpu') or image not in IMAGES or type(count) is not int or count not in (1,6,30):
         raise ValueError('Invalid backend or image')
+    if type(reference_snapshots) is not int or reference_snapshots not in (24,100):
+        raise ValueError('Invalid reference snapshot count')
     with LOCK:
         if ACTIVE is not None:
             raise RuntimeError('Another live RF job is running')
+        if WORKER is None or WORKER.process.poll() is not None:
+            STATE.update(hardware_ready=False)
+            raise RuntimeError('Initialize hardware first')
         job = 'live_ota_' + time.strftime('%Y%m%dT%H%M%S') + '_' + uuid.uuid4().hex[:6]
         ACTIVE = job
+        transport = STATE.get("transport")
         STATE.clear()
-        STATE.update(status='checking', message='確認 RFSoC 運行狀態', job=job,
+        STATE.update(hardware_ready=True, transport=transport, status='checking', message='Checking RFSoC', job=job,
                      backend=backend, image=image, count=count, completed_records=0, started_at=time.time(), frames=[])
-    threading.Thread(target=run_job, args=(job, backend, image, count), daemon=False).start()
+    threading.Thread(target=run_job, args=(job, backend, image, count, reference_snapshots), daemon=False).start()
     return get_state()
 
 
@@ -244,7 +361,7 @@ class Handler(BaseHTTPRequestHandler):
         if origin and origin not in (f'http://127.0.0.1:{self.server.server_port}', f'http://localhost:{self.server.server_port}'):
             self.reply(403, {'error': 'Cross-origin request blocked'})
             return
-        if self.path not in ('/api/start','/api/stop'):
+        if self.path not in ('/api/init','/api/start','/api/stop'):
             self.reply(404, {'error': 'Not found'})
             return
         try:
@@ -252,15 +369,17 @@ class Handler(BaseHTTPRequestHandler):
             if not 0 < length <= 1024 or self.headers.get_content_type() != 'application/json':
                 raise ValueError('JSON request required')
             body = json.loads(self.rfile.read(length))
-            if self.path == '/api/stop':
+            if self.path == '/api/init':
+                self.reply(200, initialize())
+            elif self.path == '/api/stop':
                 with LOCK:
                     job = ACTIVE
-                if job is None:
+                if job is None or job == 'init':
                     raise RuntimeError('No live RF job is running')
                 ssh(['sudo','-n','touch',REMOTE+'/results/'+job+'/cancel'],timeout=10)
                 self.reply(202, {'message':'Stop requested'})
             else:
-                self.reply(202, start_job(body['backend'], body['image'], body.get('count',1)))
+                self.reply(202, start_job(body['backend'], body['image'], body.get('count',1), body.get('reference_snapshots',24)))
         except (ValueError, KeyError) as exc:
             self.reply(400, {'error': str(exc)})
         except (RuntimeError,subprocess.CalledProcessError,subprocess.TimeoutExpired) as exc:
@@ -286,10 +405,12 @@ def restore_last_result():
             frames.append({'observation':record['model_observation'],
                            'received':decode(bytes.fromhex(expected)) if matches else None,
                            'payload':expected if matches else None,'success':bool(matches)})
+        if (path.parent/'live_frames.json').exists():
+            frames = json_file(path.parent/'live_frames.json')
         update(status='stopped' if proof.get('stopped') else 'complete',
-               message=f'上次實板結果 · {result["records"]}/{result["transmitted"]} CRC PASS · DAC OFF',
+               message=f'Last live result · {result["records"]}/{result["transmitted"]} CRC PASS · DAC OFF',
                job=path.parent.name, backend=proof['backend'], image=proof['image'],
-               count=result['requested'], completed_records=result['transmitted'],
+               count=result['requested'], completed_records=result.get('images_delivered', result['transmitted']),
                result=result, frames=frames, observation=result['observation'])
     except (OSError,ValueError,KeyError):
         return

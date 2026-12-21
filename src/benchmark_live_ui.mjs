@@ -8,6 +8,13 @@ try{
  const wait=async(fn,seconds)=>{for(let i=0;i<seconds*2;i++){if(await fn())return;await new Promise(r=>setTimeout(r,500))}throw Error('Timeout')};
  await wait(()=>run("typeof lastLive !== 'undefined' && !!document.querySelector('#liveStart')"),10);
  console.log('UI loaded');
+ await wait(()=>run("!busy(lastLive)"),240);
+ if(!await run("lastLive.hardware_ready")){
+  const initStarted=Date.now();
+  await run("document.querySelector('#liveInit').click();true");
+  await wait(()=>run("lastLive.hardware_ready"),55);
+  console.log('Hardware initialization (ms)',Date.now()-initStarted);
+ }
 
  const fs=await import('node:fs');
  const output=process.argv[2];
@@ -24,7 +31,7 @@ try{
  if(!frame)break;frames.push(frame);}catch(e){console.log(String(e));break}
  }
  await wait(()=>run("!busy(lastLive)"),240);
- const status=await run("({job:lastLive.job,status:lastLive.status,delivered:lastLive.completed_records,metrics:lastLive.result?.metrics,initializations:lastLive.result?.rf_initializations})");
+ const status=await run("({job:lastLive.job,status:lastLive.status,delivered:lastLive.completed_records,metrics:lastLive.result?.metrics,initializations:lastLive.result?.rf_initializations,elapsed:lastLive.result?.elapsed_s,ref:lastLive.result?.reference,retries:lastLive.result?.reference_retries})");
  const row={round,backend,frames,...status};results.push(row);fs.writeFileSync(output,JSON.stringify(results,null,2));console.log(JSON.stringify({round,backend,status:status.status,frames,initializations:status.initializations}));
  }
  sock.close();

@@ -1,5 +1,6 @@
 """Blind payload decode from PL EQ snapshots using pilots, never TX payload labels."""
 import argparse,csv,json
+from functools import lru_cache
 from pathlib import Path
 import numpy as np
 from payload import from_nibbles,decode
@@ -9,16 +10,44 @@ BINS=list(range(17))+list(range(48,64))
 PILOT=np.array([8192. if (PATTERN>>b)&1 else -8192. for b in BINS])
 LEVELS=np.array([7772.,2591.,-7772.,-2591.])
 
+@lru_cache(maxsize=8)
+def pilot_indices(training):
+    return tuple((np.flatnonzero(ids < 33), PILOT[ids[ids < 33]])
+                 for ids in ((np.arange(training)+phase)%66 for phase in range(66)))
+
+
+@lru_cache(maxsize=8)
+def pilot_matrices(training):
+    patterns = pilot_indices(training)
+    indices = np.stack([item[0] for item in patterns])
+    expected = np.stack([item[1] for item in patterns])
+    return indices, expected, np.sum(expected**2, axis=1)
+
+
 def decode_snapshot(z,training=132,whitening=False):
     if len(z)!=1024:raise ValueError('Expected 1024 valid-only EQ samples')
-    candidates=[]
-    for phase in range(66):
-        ids=(np.arange(training)+phase)%66;mask=ids<33
-        r=PILOT[ids[mask]];v=z[:training][mask]
-        g=np.vdot(r,v)/np.vdot(r,r)
-        cost=float(np.sum(abs(v-g*r)**2)/max(np.sum(abs(v)**2),1))
-        candidates.append((cost,phase,g))
-    candidates.sort(key=lambda x:x[0]);cost,phase,gain=candidates[0]
+    if training < 66 or training > len(z):
+        raise ValueError('Pilot training must span at least one complete period')
+    patterns = pilot_indices(training)
+    if training % 66 == 0:
+        indices, expected, power = pilot_matrices(training)
+        observed = z[indices]
+        gains = np.sum(expected*observed, axis=1)/power
+        costs = np.sum(abs(observed-gains[:,None]*expected)**2, axis=1)
+        costs /= np.maximum(np.sum(abs(observed)**2,axis=1),1)
+        order = np.argsort(costs, kind='stable')
+        phase = int(order[0])
+        gain, cost, second_cost = gains[phase], float(costs[phase]), float(costs[order[1]])
+    else:
+        candidates=[]
+        for phase,(indices,expected) in enumerate(patterns):
+            observed=z[indices]
+            gain=np.vdot(expected,observed)/np.vdot(expected,expected)
+            cost=float(np.sum(abs(observed-gain*expected)**2)/max(np.sum(abs(observed)**2),1))
+            candidates.append((cost,phase,gain))
+        candidates.sort(key=lambda item:item[0])
+        cost,phase,gain=candidates[0]
+        second_cost=candidates[1][0]
     if cost>=.1 or abs(gain)<1e-9:raise ValueError(f'No pilot lock: NMSE={cost}')
     ids=(np.arange(len(z))+phase)%66
     records=[];raw_records=[];attempts=0;failures=[]
@@ -35,7 +64,7 @@ def decode_snapshot(z,training=132,whitening=False):
             record=decode(data)
             records.append({'sample_start':int(start),'payload_hex':data.hex(),**record})
         except ValueError as e:failures.append({'sample_start':int(start),'reason':str(e)})
-    return {'phase':phase,'training_pilot_nmse':cost,'second_best_nmse':candidates[1][0],
+    return {'phase':phase,'training_pilot_nmse':cost,'second_best_nmse':second_cost,
       'gain_real':float(gain.real),'gain_imag':float(gain.imag),'attempted_data_symbols':attempts,'records':records,'raw_records':raw_records,'failures':failures}
 
 def main():

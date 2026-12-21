@@ -1,0 +1,16 @@
+{
+  "hardware_runtime_verified": false,
+  "build_workflow": "Native Vitis 2024.2 full hardware link",
+  "overlay_sha256": {
+    "lab7.bit": "0b9f3a664f8700898a5445dbce12b8a2e1ffe5b8bbd9f75ee1d2df9a541fb4d1",
+    "lab7.hwh": "259cc7aa248a8502ee779bd7a74dea4ac888d14ad026c365c4abed6958c23eaa",
+    "lab7.xclbin": "4dc6206d0c05ccf6d6f67b9f839c44e20a7ec5855f6b8b20c39d001e6381c27f"
+  },
+  "linked_xsa_sha256": "4b8a2b2b9aa79380a6146c3e25ee08e2423a3e53f4cc14eefc947ed95a944858",
+  "timing_report_sha256": "62f7b5040c193ddffb91e8ab65853a3a0d9d2086de42e73702d969ee629b6f15",
+  "signoff_sha256": "2d88ab6f2c09a2e532bd67f4c02797e2ea8857563f7092ab1043e0134e96dbb8",
+  "audit_sha256": "59ae62a90e1b76e897a2498942afd34b344b22dc55b5cc00f2d05a49e91a9c86",
+  "linked_dpu_arch_sha256": "4404a8c71b5738d1df15a53db508811ac4d8fbce38effe448f6c78bbc9c8ec74",
+  "firmware_binding": "XLNX_VART_FIRMWARE points to the original linked lab7.xclbin; global reference firmware unchanged",
+  "remaining": "CDC findings review, DAC-off load/physical fingerprint, VART and concurrent RF/AI hardware validation"
+}

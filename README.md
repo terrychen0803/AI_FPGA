@@ -40,9 +40,9 @@ bash setup.sh
 bash start.sh
 ~~~
 
-在執行服務的電腦打開 [Live Demo](http://127.0.0.1:8765/)。選擇 ARM CPU、DPU 或 Host GPU、影像及單張／6 張／30 張，再按 Start Live。初始化與校準先前約 60–90 秒。Stop 會在安全停點結束 RF。Recorded OTA 可回放已儲存的六筆實測。
+在執行服務的電腦打開 [Live Demo](http://127.0.0.1:8765/)。先按 Initialize，再選擇 ARM CPU、DPU 或 Host GPU、影像及單張／6 張／30 張，按 Start Live。Stop 會在安全停點結束 RF。Recorded OTA 可回放已儲存的六筆實測。
 
-若需要更新板端 Demo 控制檔，先確認板端無 RF 工作，再執行 bash install-board-demo.sh。此指令只同步兩個控制腳本、Notebook 和展示檔案。
+若需要更新板端 Demo 控制檔，先確認板端無 RF 工作，再執行 bash install-board-demo.sh。此指令同步控制腳本、解碼程式、Notebook、展示檔案及所選 FPGA 部署檔；不會載入 FPGA。
 
 ### 板端 Jupyter
 
@@ -52,7 +52,28 @@ bash start.sh
 ssh -NT -o ExitOnForwardFailure=yes -R 127.0.0.1:8765:127.0.0.1:8765 xilinx@"$RFSOC_HOST"
 ~~~
 
-在 PYNQ Jupyter 執行 edge_ai_traffic_demo/ota_live_demo.ipynb 的第一個 cell。若 8765 已被舊主機使用，停止舊轉送或直接使用新主機網頁。
+在 PYNQ Jupyter 開啟 edge_ai_traffic_demo/edge_ai_ota_dashboard.ipynb，選 Cell ▸ Run All，再按 Start Live；硬體尚未初始化時會自動先初始化。舊版 ota_live_demo.ipynb 仍可使用。若 8765 已被舊主機使用，停止舊轉送或直接使用新主機網頁。
+
+### FIFO + RX DMA 版本（DPU 225 MHz）
+
+`deployment/coexist_batch_candidate` 加入 128 筆 TX FIFO 與連續 RX DMA，RTL 及整合腳本在 `hardware/batch/`。板端已載入此映像時，執行 setup、install 和 start 前先設定：
+
+~~~bash
+export RFSOC_LIVE_RUNTIME=coexist_batch_candidate
+~~~
+
+未設定時使用原本的 250 MHz 映像。每個辨識物件各送一筆 16-byte 紀錄。2026-12-21 單板實測：
+
+| 測試 | 結果 | 時間 |
+|---|---|---|
+| DPU，6 張，連續 7 次 | 每次 80/80 筆 CRC 與內容相符 | 9.4–10.7 秒 |
+| Host GPU，6 張 | 6/6 張 | 12.9 秒 |
+| ARM，6 張 | 6/6 張 | 17.8 秒 |
+
+- 佈線後 WNS +0.039 ns、WHS +0.009 ns。
+- 每次 RF 啟動的訊號品質不同，EVM 約 3–12%，偶有少量原始位元錯誤。參考訊號不合格時會關閉 DAC 並重啟 RF，最多兩次。
+- RX DMA 的筆數與請求位元同時跨時脈時可能不同步，目前由軟體先寫筆數再觸發來避開，RTL 尚未修正。
+- Comparison 分頁的 DPU 延遲量自 250 MHz 映像。
 
 ## 板端既有依賴
 

@@ -2,6 +2,7 @@
 """YOLO26 compiled raw-head VART inference; preserves evidence and reports real backend."""
 import os,sys,time,json,argparse,hashlib,resource
 from pathlib import Path
+from functools import lru_cache
 os.environ.setdefault('BOARD','RFSoC4x2');os.environ.setdefault('XILINX_XRT','/usr')
 sys.path.append('/usr/lib/python3/site-packages')
 import numpy as np
@@ -11,19 +12,9 @@ from infer_onnx import preprocess,postprocess,summary
 from yolo_raw_decode import raw_heads_to_predictions
 from payload import encode,decode,NAME_TO_ID
 
-def main():
-    p=argparse.ArgumentParser(description=__doc__);p.add_argument('--model',required=True);p.add_argument('--manifest',required=True)
-    p.add_argument('--images',nargs='+',required=True);p.add_argument('--out',required=True);p.add_argument('--warmup',type=int,default=3);p.add_argument('--repeats',type=int,default=100);p.add_argument('--conf',type=float,default=.25)
-    p.add_argument('--keep-alive-ready',type=Path,help='After saving measured observations, keep this same Runner active for coexist verification and atomically publish readiness here')
-    p.add_argument('--keep-alive-stop',type=Path,help='New stop-file path controlled by the coexist orchestrator')
-    p.add_argument('--keep-alive-timeout',type=float,default=600,help='Maximum background workload duration in seconds')
-    a=p.parse_args()
-    if bool(a.keep_alive_ready)!=bool(a.keep_alive_stop):p.error('Both keep-alive paths are required together')
-    if a.repeats<1 or a.warmup<0 or not 0<a.keep_alive_timeout<=3600:p.error('Invalid iteration count or keep-alive timeout')
-    if a.keep_alive_ready and (a.keep_alive_ready.resolve()==a.keep_alive_stop.resolve() or a.keep_alive_ready.exists() or a.keep_alive_stop.exists()):p.error('Keep-alive control paths must be distinct and new')
-    out=Path(a.out);out.mkdir(exist_ok=False,parents=True)
-    manifest=json.loads(Path(a.manifest).read_text());names=manifest['names']
-    graph=xir.Graph.deserialize(a.model)
+@lru_cache(maxsize=1)
+def load_runner(model):
+    graph=xir.Graph.deserialize(model)
     subgraphs=[s for s in graph.get_root_subgraph().toposort_child_subgraph() if s.has_attr('device') and s.get_attr('device').upper()=='DPU']
     if len(subgraphs)!=1:raise ValueError(f'Expected one complete DPU raw-head subgraph, got {len(subgraphs)}; handle partitioning explicitly')
     runner=vart.Runner.create_runner(subgraphs[0],'run')
@@ -36,6 +27,22 @@ def main():
         d=list(t.dims)
         if len(d)!=4 or d[0]!=1 or d[-1] not in (1,4):raise ValueError(f'Unsupported output tensor {t.name}: {d}')
         specs.append(dict(name=t.name,shape=d,scale=2.**(-t.get_attr('fix_point'))))
+    return graph,runner,ins,scale_in,output_buffers,specs,len(subgraphs)
+
+
+def main(argv=None):
+    p=argparse.ArgumentParser(description=__doc__);p.add_argument('--model',required=True);p.add_argument('--manifest',required=True)
+    p.add_argument('--images',nargs='+',required=True);p.add_argument('--out',required=True);p.add_argument('--warmup',type=int,default=3);p.add_argument('--repeats',type=int,default=100);p.add_argument('--conf',type=float,default=.25)
+    p.add_argument('--keep-alive-ready',type=Path,help='After saving measured observations, keep this same Runner active for coexist verification and atomically publish readiness here')
+    p.add_argument('--keep-alive-stop',type=Path,help='New stop-file path controlled by the coexist orchestrator')
+    p.add_argument('--keep-alive-timeout',type=float,default=600,help='Maximum background workload duration in seconds')
+    a=p.parse_args(argv)
+    if bool(a.keep_alive_ready)!=bool(a.keep_alive_stop):p.error('Both keep-alive paths are required together')
+    if a.repeats<1 or a.warmup<0 or not 0<a.keep_alive_timeout<=3600:p.error('Invalid iteration count or keep-alive timeout')
+    if a.keep_alive_ready and (a.keep_alive_ready.resolve()==a.keep_alive_stop.resolve() or a.keep_alive_ready.exists() or a.keep_alive_stop.exists()):p.error('Keep-alive control paths must be distinct and new')
+    out=Path(a.out);out.mkdir(exist_ok=False,parents=True)
+    manifest=json.loads(Path(a.manifest).read_text());names=manifest['names']
+    graph,runner,ins,scale_in,output_buffers,specs,subgraph_count = load_runner(a.model)
     execution_interval={}
     def infer(x):
         q=np.ascontiguousarray(np.clip(np.rint(x.transpose(0,2,3,1)*scale_in),-128,127).astype(np.int8))
@@ -64,13 +71,13 @@ def main():
         pred=raw_heads_to_predictions(heads);det=postprocess([pred],info,im.shape,names,a.conf);t3=time.perf_counter_ns()
         selected=next((d for d in det if d['class_name'] in NAME_TO_ID),None)
         data=encode(selected,i%65536,im.shape[1],im.shape[0])
-        records.append(dict(sequence=i,image=name,detections=det,selected=selected,payload_hex=data.hex(),payload_decoded=decode(data)))
+        records.append(dict(sequence=i,image=name,image_size=[im.shape[1],im.shape[0]],detections=det,selected=selected,payload_hex=data.hex(),payload_decoded=decode(data)))
         timings.append(dict(preprocess_ms=(t1-t0)/1e6,inference_call_ms=(t2-t1)/1e6,postprocess_ms=(t3-t2)/1e6,total_ms=(t3-t0)/1e6))
         print(json.dumps({'iteration':i,'detections':len(det),'inference_ms':timings[-1]['inference_call_ms']}),flush=True)
     wall=time.perf_counter()-begin;cpu=time.process_time()-cpu_begin
     report=dict(process_cpu_percent_single_core_100=100*cpu/wall,loop_wall_fps=a.repeats/wall,maxrss_kib=resource.getrusage(resource.RUSAGE_SELF).ru_maxrss,
       input_buffer_layout='C-contiguous NHWC int8',backend='Actual FPGA DPU via VART',model_sha256=hashlib.sha256(Path(a.model).read_bytes()).hexdigest(),source_manifest=manifest,
-      subgraph_count=len(subgraphs),outputs=specs,input_fix_point=ins[0].get_attr('fix_point'),warmup=a.warmup,repeats=a.repeats,
+      subgraph_count=subgraph_count,outputs=specs,input_fix_point=ins[0].get_attr('fix_point'),warmup=a.warmup,repeats=a.repeats,
       scope='DPU call includes input quantization/packing, execute/wait and output dequantization; postprocess includes head decode; CPU fallback not silently supported',
       metrics={k:summary([t[k] for t in timings]) for k in timings[0]})
     (out/'benchmark.json').write_text(json.dumps(report,indent=2)+'\n');(out/'observations.json').write_text(json.dumps(records,indent=2)+'\n');(out/'timings.json').write_text(json.dumps(timings,indent=2)+'\n')
@@ -113,4 +120,26 @@ def main():
               'begin_monotonic_ns':ready['monotonic_ns'],'end_monotonic_ns':time.monotonic_ns(),
               'runner_retained':True,'rf_overlap_verified':False,
               'scope':'Separate from benchmark; match timestamps against actual RF activity before claiming concurrent execution'},indent=2)+'\n')
-if __name__=='__main__':main()
+def serve(model):
+    load_runner(model)
+    print('DPU_READY', flush=True)
+    for line in sys.stdin:
+        args, completion = json.loads(line)
+        try:
+            main(args)
+        except Exception as exc:
+            status = {'error': str(exc)}
+        else:
+            status = {'complete': True}
+        path = Path(completion)
+        temporary = path.with_suffix('.tmp')
+        temporary.write_text(json.dumps(status))
+        temporary.replace(path)
+
+
+if __name__=='__main__':
+    if len(sys.argv)==3 and sys.argv[1]=='--serve':
+        serve(sys.argv[2])
+    else:
+        main()
+

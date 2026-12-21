@@ -1,0 +1,47 @@
+{
+  "passed": true,
+  "scope": "Static artifact consistency only; timing, CDC, and physical runtime remain separate gates",
+  "xsa_sha256": "4b8a2b2b9aa79380a6146c3e25ee08e2423a3e53f4cc14eefc947ed95a944858",
+  "xclbin_sha256": "4dc6206d0c05ccf6d6f67b9f839c44e20a7ec5855f6b8b20c39d001e6381c27f",
+  "bit_sha256": "0b9f3a664f8700898a5445dbce12b8a2e1ffe5b8bbd9f75ee1d2df9a541fb4d1",
+  "hwh_sha256": "259cc7aa248a8502ee779bd7a74dea4ac888d14ad026c365c4abed6958c23eaa",
+  "hwh_member": "design_1.hwh",
+  "compute_units": 1,
+  "control_base": "0x80010000",
+  "interrupt_controller_base": "0x80000000",
+  "interrupt_id": 1,
+  "irq_path": {
+    "topology": "direct_ps_irq1",
+    "gic_id": 136,
+    "dt_spi": 104
+  },
+  "ofdm_address_segments_retained": 6,
+  "ps_ddr_axi_widths_match_board_base": true,
+  "board_base_hwh_sha256": "9f32ef7e84e478891c67c889728988f370066a476374a59c844a036b2422b36b",
+  "low_ddr_ranges": {
+    "M_AXI_GP0": [
+      "0x00000000",
+      "0x7FFFFFFF"
+    ],
+    "M_AXI_HP0": [
+      "0x00000000",
+      "0x7FFFFFFF"
+    ],
+    "M_AXI_HP2": [
+      "0x00000000",
+      "0x7FFFFFFF"
+    ]
+  },
+  "argument_memory_tags": {
+    "3": "HP0",
+    "4": "HP0",
+    "5": "HP2",
+    "6": "HP2",
+    "7": "HP2",
+    "8": "HP2",
+    "9": "HP3",
+    "10": "HP3",
+    "11": "HP3",
+    "12": "HP3"
+  }
+}

@@ -56,3 +56,22 @@ def from_nibbles(values):
     if len(values)!=33 or values[-1]!=0 or any(not 0<=v<16 for v in values):
         raise ValueError('Invalid OFDM 33-nibble record or padding')
     return bytes((values[i]<<4)|values[i+1] for i in range(0,32,2))
+
+# Live batches use the existing uint16 sequence field as 7-bit image / 9-bit object.
+LIVE_OBJECT_BITS = 9
+LIVE_OBJECT_SLOTS = 1 << LIVE_OBJECT_BITS
+
+
+def live_records(observations):
+    records = []
+    for obs in observations:
+        index = obs['sequence']
+        width, height = obs['image_size']
+        objects = [d for d in obs['detections'] if d['class_name'] in NAME_TO_ID] or [None]
+        if len(objects) > LIVE_OBJECT_SLOTS:
+            raise ValueError('Too many detections for one image')
+        for slot, detection in enumerate(objects):
+            sequence = index * LIVE_OBJECT_SLOTS + slot
+            data = encode(detection, sequence, width, height)
+            records.append(dict(sequence=sequence, image=obs['image'], payload_hex=data.hex()))
+    return records
