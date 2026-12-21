@@ -4,3 +4,5 @@ __pycache__/
 results/
 fft/cmodel/
 fft/model_probe
+.gpu-venv/
+models/

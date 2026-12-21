@@ -23,7 +23,7 @@ def emit(event, **kwargs):
 
 def main():
     p = argparse.ArgumentParser(description=__doc__)
-    p.add_argument('--backend', choices=['arm', 'dpu'], required=True)
+    p.add_argument('--backend', choices=['arm', 'dpu', 'gpu'], required=True)
     p.add_argument('--image', choices=IMAGES, required=True)
     p.add_argument('--out', type=Path, required=True)
     p.add_argument('--count', type=int, choices=[1, 6, 30], default=1)
@@ -132,26 +132,37 @@ print(json.dumps({{'dac_states':states,'marker':marker,'fingerprint':hex(fp),'bi
         report['initial_state'] = guard('initial_guard.log')
         reuse_verified = True
         emit('inference', message=f'Running fresh YOLO26 {args.backend.upper()} inference')
-        if args.backend == 'dpu':
-            legacy = ROOT.parent / 'edge_ai_xrt213_build/runtime_src/core'
-            ai_env = dict(env, LD_LIBRARY_PATH=f'{legacy}/edge/user:{legacy}/common',
-                          XLNX_VART_FIRMWARE=str(RUNTIME / 'overlay/lab7.xclbin'),
-                          XLNX_ENABLE_FINGERPRINT_CHECK='1', DEBUG_DPU_RUNNER_DRY_RUN='0')
-            script = 'infer_dpu.py'
-            model = 'course_compiled/yolo26_person.xmodel'
+        if args.backend == 'gpu':
+            emit('host_inference', image=args.image, count=args.count)
+            deadline=time.monotonic()+120
+            while not (out/'inference/observations.json').exists():
+                if (out/'cancel').exists() or time.monotonic()>deadline:
+                    raise RuntimeError('Host GPU inference timed out or cancelled')
+                time.sleep(.1)
         else:
-            ai_env = env
-            script = 'infer_onnx.py'
-            model = 'yolo26_course_person_640.onnx'
-        start_index = IMAGES.index(args.image)
-        images = IMAGES[start_index:] + IMAGES[:start_index] if args.count > 1 else [args.image]
-        command = [AI, str(ROOT / 'src' / script), '--model', str(ROOT / 'models' / model),
-                   '--manifest', str(ROOT / 'models/course_model_manifest.json'),
-                   '--images', *[str(ROOT / 'images' / image) for image in images], '--out', str(out / 'inference'),
-                   '--warmup', '1', '--repeats', str(args.count)]
-        run(command, 'inference.log', ai_env, 70)
+            if args.backend == 'dpu':
+                legacy = ROOT.parent / 'edge_ai_xrt213_build/runtime_src/core'
+                ai_env = dict(env, LD_LIBRARY_PATH=f'{legacy}/edge/user:{legacy}/common',
+                              XLNX_VART_FIRMWARE=str(RUNTIME / 'overlay/lab7.xclbin'),
+                              XLNX_ENABLE_FINGERPRINT_CHECK='1', DEBUG_DPU_RUNNER_DRY_RUN='0')
+                script = 'infer_dpu.py'
+                model = 'course_compiled/yolo26_person.xmodel'
+            else:
+                ai_env = env
+                script = 'infer_onnx.py'
+                model = 'yolo26_course_person_640.onnx'
+            start_index = IMAGES.index(args.image)
+            images = IMAGES[start_index:] + IMAGES[:start_index] if args.count > 1 else [args.image]
+            command = [AI, str(ROOT / 'src' / script), '--model', str(ROOT / 'models' / model),
+                       '--manifest', str(ROOT / 'models/course_model_manifest.json'),
+                       '--images', *[str(ROOT / 'images' / image) for image in images], '--out', str(out / 'inference'),
+                       '--warmup', '1', '--repeats', str(args.count)]
+            run(command, 'inference.log', ai_env, 70)
         report['after_inference'] = guard('after_inference.log')
         raw = json.loads((out / 'inference/observations.json').read_text())
+        expected_images=[IMAGES[(IMAGES.index(args.image)+i)%len(IMAGES)] if args.count>1 else args.image for i in range(args.count)]
+        if len(raw)!=args.count or any(r['sequence']!=i or Path(r['image']).name!=expected_images[i] for i,r in enumerate(raw)):
+            raise RuntimeError('Fresh observations do not match requested sequence')
         emit('preflight', observation=raw[0], observations=raw)
         prepared = out / 'tx_records.json'
         deadline = time.monotonic() + 60

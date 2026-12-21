@@ -1,6 +1,6 @@
 # RFSoC4x2 Live Demo
 
-在另一台 Linux 電腦連上已部署的 RFSoC，執行 ARM／DPU YOLO26 + OFDM。每批只初始化 RF 一次，結束或 Stop 後關閉 DAC。
+在另一台 Linux 電腦連上已部署的 RFSoC，執行 ARM／DPU／Host GPU YOLO26 + OFDM。每批只初始化 RF 一次，結束或 Stop 後關閉 DAC。
 
 ## 主機準備
 
@@ -40,7 +40,7 @@ bash setup.sh
 bash start.sh
 ~~~
 
-在執行服務的電腦打開 [Live Demo](http://127.0.0.1:8765/)。選擇 ARM CPU 或 DPU、影像及單張／6 張／30 張，再按 Start Live。初始化與校準先前約 60–90 秒。Stop 會在安全停點結束 RF。Recorded OTA 可回放已儲存的六筆實測。
+在執行服務的電腦打開 [Live Demo](http://127.0.0.1:8765/)。選擇 ARM CPU、DPU 或 Host GPU、影像及單張／6 張／30 張，再按 Start Live。初始化與校準先前約 60–90 秒。Stop 會在安全停點結束 RF。Recorded OTA 可回放已儲存的六筆實測。
 
 若需要更新板端 Demo 控制檔，先確認板端無 RF 工作，再執行 bash install-board-demo.sh。此指令只同步兩個控制腳本、Notebook 和展示檔案。
 
@@ -69,3 +69,41 @@ ssh -NT -o ExitOnForwardFailure=yes -R 127.0.0.1:8765:127.0.0.1:8765 xilinx@"$RF
 SSH 逾時先查 USB 網路。若顯示 Live API 未連線，先確認 start.sh 及 Jupyter 反向轉送。硬體鎖被占用時，先讓原工作完成。每輪證據保存在主機 results/live_ota_*/，可查 rf/reference_gate.json、live_board_summary.json 與 live_result.json。
 
 [實板驗證紀錄](docs/verification.md)
+
+
+## Host GPU（NVIDIA CUDA）
+
+原始影像由 RFSoC 經 SSH/rsync 傳到 Host，使用與 ARM 相同的 FP32 ONNX 模型。Host 產生辨識紀錄後回傳板端，由原有 OFDM 路徑送出。DPU 使用 INT8 模型。每個 6/30 筆批次共用一次 RF 初始化。
+
+在具 NVIDIA GPU 的 Linux Host 執行：
+
+```bash
+bash setup-gpu.sh
+# 若 CUDA/cuDNN 函式庫沒有在系統路徑上，設定 RFSOC_GPU_LIBS
+bash setup.sh
+bash install-board-demo.sh
+bash start.sh
+```
+
+CUDA 需要與 ONNX Runtime GPU 1.20.2 相容的 NVIDIA driver、CUDA 12 和 cuDNN 9。可設定 RFSOC_GPU_PYTHON 指向既有的 GPU Python 環境。模型從已部署的板端取回。
+
+瀏覽器完整延遲量測需 Node.js 22 及 Google Chrome；保持 Live API 在執行中，依序啟動九輪實板工作：
+
+```bash
+mkdir -p results/live_ui_benchmark
+node src/benchmark_live_ui.mjs results/live_ui_benchmark/measurements.json
+```
+
+冷啟動定義為每次 Start 到首筆 CRC PASS 顯示，包含模型載入、資料移動、RF 校準及瀏覽器輪詢。持續傳送的其餘五張影像與首張同時就緒，完整延遲包含等候與批次啟動成本。兩筆顯示間隔另列，反映此批次中的輸出節奏。
+
+在另一個終端執行以下命令可同步記錄 RFSoC 感測電源軌和 NVIDIA GPU 的功率。測試結束後 Ctrl-C 停止。
+
+```bash
+python3 src/sample_live_power.py results/live_ui_benchmark/power.jsonl --host "${RFSOC_HOST:-192.168.3.1}"
+.venv/bin/python src/summarize_live_ui.py results/live_ui_benchmark/measurements.json \
+  --power results/live_ui_benchmark/power.jsonl --out results/live_ui_benchmark/summary.json
+```
+
+感測電源軌與 GPU 功率是分項遙測。整機插座功率、電源轉換損失與其餘 Host 元件尚未納入。
+
+實測延遲、RF 品質與分項能耗見 [三架構 Live 實測](docs/LIVE_GPU_BENCHMARK.md)。

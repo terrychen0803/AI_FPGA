@@ -6,8 +6,8 @@ import json
 import os
 import shlex
 import subprocess
-import sys
 import threading
+import sys
 import time
 import uuid
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
@@ -19,7 +19,7 @@ from payload import decode
 
 ROOT = Path(__file__).resolve().parents[1]
 REMOTE = '/home/xilinx/fpga_class/edge_ai_traffic'
-HOST = 'xilinx@' + os.environ.get('RFSOC_HOST', '192.168.3.1')
+HOST = 'xilinx@' + os.environ.get('RFSOC_HOST','192.168.3.1')
 PYNQ = '/usr/local/share/pynq-venv/bin/python'
 IMAGES = ['bus.jpg', *(f'traffic_{i:02d}.jpg' for i in range(1, 6))]
 SSH = ['ssh', '-o', 'BatchMode=yes', '-o', 'ConnectTimeout=8', HOST]
@@ -54,7 +54,7 @@ def json_file(path):
 def run_job(job, backend, image, count):
     global ACTIVE
     out = ROOT / 'results' / job
-    out.mkdir()
+    out.mkdir(parents=True)
     remote = REMOTE + '/results/' + job
     start = time.monotonic()
     board = None
@@ -79,6 +79,33 @@ def run_job(job, backend, image, count):
                     update(status='checking', message='確認已載入 FPGA 與 DAC 狀態')
                 elif phase == 'inference':
                     update(status='inference', message='YOLO26 實板推論中')
+                elif phase == 'host_inference':
+                    update(status='inference',message='RFSoC → Host · GPU 推論中')
+                    # Fetch the selected source images from the board, not from a prior observation.
+                    gpu_inputs=out/'gpu_inputs'
+                    gpu_inputs.mkdir()
+                    names=IMAGES[IMAGES.index(image):]+IMAGES[:IMAGES.index(image)] if count>1 else [image]
+                    transport_start=time.monotonic_ns()
+                    for name in names:
+                        sync(HOST+':'+REMOTE+'/images/'+name,str(gpu_inputs/name))
+                    pull_ms=(time.monotonic_ns()-transport_start)/1e6
+                    gpu_python=os.environ.get('RFSOC_GPU_PYTHON',str(ROOT / '.gpu-venv/bin/python'))
+                    gpu_env=dict(os.environ)
+                    libraries=os.environ.get('RFSOC_GPU_LIBS')
+                    if libraries:
+                        gpu_env['LD_LIBRARY_PATH']=libraries
+                    gpu_dir=out/'gpu_inference'
+                    command=[gpu_python,str(ROOT/'src/infer_onnx.py'),'--provider','cuda',
+                        '--model',str(ROOT/'models/yolo26_course_person_640.onnx'),
+                        '--manifest',str(ROOT/'models/course_model_manifest.json'),
+                        '--images',*[str(gpu_inputs/name) for name in names],
+                        '--out',str(gpu_dir),'--warmup','1','--repeats',str(count)]
+                    subprocess.run(command,env=gpu_env,check=True,timeout=90)
+                    (out/'gpu_transport.json').write_text(json.dumps({'pull_ms':pull_ms,'bytes':sum((gpu_inputs/n).stat().st_size for n in names)}))
+                    temporary=REMOTE+'/inputs/'+job+'_gpu'
+                    ssh(['mkdir','-p',temporary],timeout=15)
+                    sync(str(gpu_dir)+'/',HOST+':'+temporary+'/')
+                    ssh(['sudo','-n','mv',temporary,remote+'/inference'],timeout=15)
                 elif phase == 'preflight':
                     observation = event['observation']
                     update(status='preflight', message='辨識完成 · OFDM 封包檢查',
@@ -177,7 +204,7 @@ def run_job(job, backend, image, count):
 
 def start_job(backend, image, count):
     global ACTIVE
-    if backend not in ('arm', 'dpu') or image not in IMAGES or type(count) is not int or count not in (1,6,30):
+    if backend not in ('arm', 'dpu', 'gpu') or image not in IMAGES or type(count) is not int or count not in (1,6,30):
         raise ValueError('Invalid backend or image')
     with LOCK:
         if ACTIVE is not None:
@@ -272,6 +299,5 @@ if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--port', type=int, default=8765)
     args = parser.parse_args()
-    (ROOT / 'results').mkdir(exist_ok=True)
     restore_last_result()
     ThreadingHTTPServer(('127.0.0.1', args.port), Handler).serve_forever()

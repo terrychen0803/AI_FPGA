@@ -17,7 +17,7 @@ class LivePanel:
     def __init__(self, assets):
         self.assets = Path(assets)
         self.closed = threading.Event()
-        self.backend = W.Dropdown(options=[('ARM CPU','arm'),('FPGA DPU','dpu')], value='dpu',
+        self.backend = W.Dropdown(options=[('ARM CPU','arm'),('FPGA DPU','dpu'),('Host GPU','gpu')], value='dpu',
                                   description='Inference', layout=W.Layout(width='230px'))
         self.image = W.Dropdown(options=IMAGES, description='Image', layout=W.Layout(width='225px'))
         self.count = W.Dropdown(options=[('單張',1),('連續 6 張',6),('連續 30 張',30)], value=6,

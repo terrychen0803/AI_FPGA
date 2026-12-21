@@ -1,0 +1,1010 @@
+[
+  {
+    "round": 0,
+    "backend": "arm",
+    "frames": [
+      {
+        "image": "bus.jpg",
+        "crc": "PASS",
+        "success": true,
+        "ms": 61366.900000572205
+      },
+      {
+        "image": "traffic_01.jpg",
+        "crc": "PASS",
+        "success": true,
+        "ms": 62391.20000076294
+      },
+      {
+        "image": "traffic_02.jpg",
+        "crc": "PASS",
+        "success": true,
+        "ms": 62424.5
+      },
+      {
+        "image": "traffic_03.jpg",
+        "crc": "PASS",
+        "success": true,
+        "ms": 62466.60000038147
+      },
+      {
+        "image": "traffic_04.jpg",
+        "crc": "PASS",
+        "success": true,
+        "ms": 62991.400000572205
+      },
+      {
+        "image": "traffic_05.jpg",
+        "crc": "PASS",
+        "success": true,
+        "ms": 63024.5
+      }
+    ],
+    "job": "live_ota_20261221T144419_3775e5",
+    "status": "complete",
+    "delivered": 6,
+    "metrics": {
+      "rms_evm_percent": 9.545496814015438,
+      "bit_errors": 0,
+      "bits": 31104,
+      "ber": 0,
+      "ber_exact_95pct_ci": [
+        0,
+        0.00011859120098598166
+      ],
+      "locked_snapshots": 18,
+      "unlocked_snapshots": 0,
+      "normalization": "One gain fitted only on first132 pilot training samples per snapshot; actual transmitted wire-payload reference power",
+      "evaluation": "All complete evaluation data symbols from locked snapshots, including CRC/format failures; 32 nibbles /128bits, padding excluded",
+      "alignment": "pilot-only; expected payload used after synchronization for evaluation, never for phase selection",
+      "scope": "Controlled repeated payload in frozen snapshots; not a continuous link BER or independent-trials confidence guarantee",
+      "records": [
+        {
+          "generation": 37,
+          "bit_errors": 0,
+          "bits": 5248,
+          "pre_ifft_shift": 0,
+          "error_power": 917083450.0757604,
+          "reference_power": 92460489326
+        },
+        {
+          "generation": 38,
+          "bit_errors": 0,
+          "bits": 5120,
+          "pre_ifft_shift": 0,
+          "error_power": 886718904.9916301,
+          "reference_power": 105238752280
+        },
+        {
+          "generation": 39,
+          "bit_errors": 0,
+          "bits": 5120,
+          "pre_ifft_shift": 0,
+          "error_power": 869492571.8798118,
+          "reference_power": 90205355440
+        },
+        {
+          "generation": 40,
+          "bit_errors": 0,
+          "bits": 5120,
+          "pre_ifft_shift": 0,
+          "error_power": 893609109.3552003,
+          "reference_power": 100943496040
+        },
+        {
+          "generation": 41,
+          "bit_errors": 0,
+          "bits": 5376,
+          "pre_ifft_shift": 0,
+          "error_power": 953595975.6160002,
+          "reference_power": 108245680368
+        },
+        {
+          "generation": 42,
+          "bit_errors": 0,
+          "bits": 5120,
+          "pre_ifft_shift": 0,
+          "error_power": 889469962.8311243,
+          "reference_power": 96648239800
+        }
+      ]
+    },
+    "initializations": 1
+  },
+  {
+    "round": 0,
+    "backend": "dpu",
+    "frames": [
+      {
+        "image": "bus.jpg",
+        "crc": "PASS",
+        "success": true,
+        "ms": 59319.699999809265
+      },
+      {
+        "image": "traffic_01.jpg",
+        "crc": "PASS",
+        "success": true,
+        "ms": 59351.699999809265
+      },
+      {
+        "image": "traffic_02.jpg",
+        "crc": "PASS",
+        "success": true,
+        "ms": 59868.79999923706
+      },
+      {
+        "image": "traffic_03.jpg",
+        "crc": "PASS",
+        "success": true,
+        "ms": 59901.79999923706
+      },
+      {
+        "image": "traffic_04.jpg",
+        "crc": "PASS",
+        "success": true,
+        "ms": 59935.099999427795
+      },
+      {
+        "image": "traffic_05.jpg",
+        "crc": "PASS",
+        "success": true,
+        "ms": 60952.099999427795
+      }
+    ],
+    "job": "live_ota_20261221T144541_199466",
+    "status": "complete",
+    "delivered": 6,
+    "metrics": {
+      "rms_evm_percent": 4.918824506909912,
+      "bit_errors": 0,
+      "bits": 30976,
+      "ber": 0,
+      "ber_exact_95pct_ci": [
+        0,
+        0.00011908121809223757
+      ],
+      "locked_snapshots": 18,
+      "unlocked_snapshots": 0,
+      "normalization": "One gain fitted only on first132 pilot training samples per snapshot; actual transmitted wire-payload reference power",
+      "evaluation": "All complete evaluation data symbols from locked snapshots, including CRC/format failures; 32 nibbles /128bits, padding excluded",
+      "alignment": "pilot-only; expected payload used after synchronization for evaluation, never for phase selection",
+      "scope": "Controlled repeated payload in frozen snapshots; not a continuous link BER or independent-trials confidence guarantee",
+      "records": [
+        {
+          "generation": 43,
+          "bit_errors": 0,
+          "bits": 5120,
+          "pre_ifft_shift": 0,
+          "error_power": 218304270.94671014,
+          "reference_power": 83762471080
+        },
+        {
+          "generation": 44,
+          "bit_errors": 0,
+          "bits": 5120,
+          "pre_ifft_shift": 0,
+          "error_power": 252318962.66295972,
+          "reference_power": 94500611680
+        },
+        {
+          "generation": 45,
+          "bit_errors": 0,
+          "bits": 5248,
+          "pre_ifft_shift": 0,
+          "error_power": 238986395.4611966,
+          "reference_power": 99064445795
+        },
+        {
+          "generation": 46,
+          "bit_errors": 0,
+          "bits": 5120,
+          "pre_ifft_shift": 0,
+          "error_power": 211154646.59988058,
+          "reference_power": 100943496040
+        },
+        {
+          "generation": 47,
+          "bit_errors": 0,
+          "bits": 5248,
+          "pre_ifft_shift": 0,
+          "error_power": 238017456.88263154,
+          "reference_power": 99064445795
+        },
+        {
+          "generation": 48,
+          "bit_errors": 0,
+          "bits": 5120,
+          "pre_ifft_shift": 0,
+          "error_power": 229962356.5301051,
+          "reference_power": 96648239800
+        }
+      ]
+    },
+    "initializations": 1
+  },
+  {
+    "round": 0,
+    "backend": "gpu",
+    "frames": [
+      {
+        "image": "bus.jpg",
+        "crc": "PASS",
+        "success": true,
+        "ms": 42736.300000190735
+      },
+      {
+        "image": "traffic_01.jpg",
+        "crc": "PASS",
+        "success": true,
+        "ms": 43251.60000038147
+      },
+      {
+        "image": "traffic_02.jpg",
+        "crc": "PASS",
+        "success": true,
+        "ms": 43285
+      },
+      {
+        "image": "traffic_03.jpg",
+        "crc": "PASS",
+        "success": true,
+        "ms": 44303.300000190735
+      },
+      {
+        "image": "traffic_04.jpg",
+        "crc": "PASS",
+        "success": true,
+        "ms": 44334.800000190735
+      },
+      {
+        "image": "traffic_05.jpg",
+        "crc": "PASS",
+        "success": true,
+        "ms": 44371.89999961853
+      }
+    ],
+    "job": "live_ota_20261221T144701_20a3ac",
+    "status": "complete",
+    "delivered": 6,
+    "metrics": {
+      "rms_evm_percent": 5.374212902573831,
+      "bit_errors": 0,
+      "bits": 30848,
+      "ber": 0,
+      "ber_exact_95pct_ci": [
+        0,
+        0.00011957530148735272
+      ],
+      "locked_snapshots": 18,
+      "unlocked_snapshots": 0,
+      "normalization": "One gain fitted only on first132 pilot training samples per snapshot; actual transmitted wire-payload reference power",
+      "evaluation": "All complete evaluation data symbols from locked snapshots, including CRC/format failures; 32 nibbles /128bits, padding excluded",
+      "alignment": "pilot-only; expected payload used after synchronization for evaluation, never for phase selection",
+      "scope": "Controlled repeated payload in frozen snapshots; not a continuous link BER or independent-trials confidence guarantee",
+      "records": [
+        {
+          "generation": 49,
+          "bit_errors": 0,
+          "bits": 4992,
+          "pre_ifft_shift": 0,
+          "error_power": 263161512.56462538,
+          "reference_power": 87950221554
+        },
+        {
+          "generation": 50,
+          "bit_errors": 0,
+          "bits": 4992,
+          "pre_ifft_shift": 0,
+          "error_power": 280577369.914294,
+          "reference_power": 102607783473
+        },
+        {
+          "generation": 51,
+          "bit_errors": 0,
+          "bits": 5248,
+          "pre_ifft_shift": 0,
+          "error_power": 282866275.91911113,
+          "reference_power": 92460489326
+        },
+        {
+          "generation": 52,
+          "bit_errors": 0,
+          "bits": 5120,
+          "pre_ifft_shift": 0,
+          "error_power": 299142730.5084028,
+          "reference_power": 100943496040
+        },
+        {
+          "generation": 53,
+          "bit_errors": 0,
+          "bits": 5376,
+          "pre_ifft_shift": 0,
+          "error_power": 296735406.52699494,
+          "reference_power": 108245680368
+        },
+        {
+          "generation": 54,
+          "bit_errors": 0,
+          "bits": 5120,
+          "pre_ifft_shift": 0,
+          "error_power": 278260021.6581948,
+          "reference_power": 96648239800
+        }
+      ]
+    },
+    "initializations": 1
+  },
+  {
+    "round": 1,
+    "backend": "arm",
+    "frames": [
+      {
+        "image": "bus.jpg",
+        "crc": "PASS",
+        "success": true,
+        "ms": 46263
+      },
+      {
+        "image": "traffic_01.jpg",
+        "crc": "PASS",
+        "success": true,
+        "ms": 46295.599999427795
+      },
+      {
+        "image": "traffic_02.jpg",
+        "crc": "PASS",
+        "success": true,
+        "ms": 46812.599999427795
+      },
+      {
+        "image": "traffic_03.jpg",
+        "crc": "PASS",
+        "success": true,
+        "ms": 46850.39999961853
+      },
+      {
+        "image": "traffic_04.jpg",
+        "crc": "PASS",
+        "success": true,
+        "ms": 46882.699999809265
+      },
+      {
+        "image": "traffic_05.jpg",
+        "crc": "PASS",
+        "success": true,
+        "ms": 47898.89999961853
+      }
+    ],
+    "job": "live_ota_20261221T144804_d8983d",
+    "status": "complete",
+    "delivered": 6,
+    "metrics": {
+      "rms_evm_percent": 8.264649006992519,
+      "bit_errors": 0,
+      "bits": 30720,
+      "ber": 0,
+      "ber_exact_95pct_ci": [
+        0,
+        0.00012007350199688605
+      ],
+      "locked_snapshots": 18,
+      "unlocked_snapshots": 0,
+      "normalization": "One gain fitted only on first132 pilot training samples per snapshot; actual transmitted wire-payload reference power",
+      "evaluation": "All complete evaluation data symbols from locked snapshots, including CRC/format failures; 32 nibbles /128bits, padding excluded",
+      "alignment": "pilot-only; expected payload used after synchronization for evaluation, never for phase selection",
+      "scope": "Controlled repeated payload in frozen snapshots; not a continuous link BER or independent-trials confidence guarantee",
+      "records": [
+        {
+          "generation": 55,
+          "bit_errors": 0,
+          "bits": 5120,
+          "pre_ifft_shift": 0,
+          "error_power": 631666247.3482916,
+          "reference_power": 90205355440
+        },
+        {
+          "generation": 56,
+          "bit_errors": 0,
+          "bits": 5248,
+          "pre_ifft_shift": 0,
+          "error_power": 682296802.9726312,
+          "reference_power": 107869721087
+        },
+        {
+          "generation": 57,
+          "bit_errors": 0,
+          "bits": 5120,
+          "pre_ifft_shift": 0,
+          "error_power": 687589478.1463118,
+          "reference_power": 90205355440
+        },
+        {
+          "generation": 58,
+          "bit_errors": 0,
+          "bits": 4992,
+          "pre_ifft_shift": 0,
+          "error_power": 617577083.7337971,
+          "reference_power": 98419908639
+        },
+        {
+          "generation": 59,
+          "bit_errors": 0,
+          "bits": 5120,
+          "pre_ifft_shift": 0,
+          "error_power": 731345507.2079868,
+          "reference_power": 103091124160
+        },
+        {
+          "generation": 60,
+          "bit_errors": 0,
+          "bits": 5120,
+          "pre_ifft_shift": 0,
+          "error_power": 655167457.3019218,
+          "reference_power": 96648239800
+        }
+      ]
+    },
+    "initializations": 1
+  },
+  {
+    "round": 1,
+    "backend": "dpu",
+    "frames": [
+      {
+        "image": "bus.jpg",
+        "crc": "PASS",
+        "success": true,
+        "ms": 42747
+      },
+      {
+        "image": "traffic_01.jpg",
+        "crc": "PASS",
+        "success": true,
+        "ms": 42780.39999961853
+      },
+      {
+        "image": "traffic_02.jpg",
+        "crc": "PASS",
+        "success": true,
+        "ms": 42813.800000190735
+      },
+      {
+        "image": "traffic_03.jpg",
+        "crc": "PASS",
+        "success": true,
+        "ms": 43330.300000190735
+      },
+      {
+        "image": "traffic_04.jpg",
+        "crc": "PASS",
+        "success": true,
+        "ms": 43363.599999427795
+      },
+      {
+        "image": "traffic_05.jpg",
+        "crc": "PASS",
+        "success": true,
+        "ms": 43397.199999809265
+      }
+    ],
+    "job": "live_ota_20261221T144911_1c37dc",
+    "status": "complete",
+    "delivered": 6,
+    "metrics": {
+      "rms_evm_percent": 2.6635189441828975,
+      "bit_errors": 0,
+      "bits": 30848,
+      "ber": 0,
+      "ber_exact_95pct_ci": [
+        0,
+        0.00011957530148735272
+      ],
+      "locked_snapshots": 18,
+      "unlocked_snapshots": 0,
+      "normalization": "One gain fitted only on first132 pilot training samples per snapshot; actual transmitted wire-payload reference power",
+      "evaluation": "All complete evaluation data symbols from locked snapshots, including CRC/format failures; 32 nibbles /128bits, padding excluded",
+      "alignment": "pilot-only; expected payload used after synchronization for evaluation, never for phase selection",
+      "scope": "Controlled repeated payload in frozen snapshots; not a continuous link BER or independent-trials confidence guarantee",
+      "records": [
+        {
+          "generation": 61,
+          "bit_errors": 0,
+          "bits": 5248,
+          "pre_ifft_shift": 0,
+          "error_power": 65945768.63574602,
+          "reference_power": 85856532857
+        },
+        {
+          "generation": 62,
+          "bit_errors": 0,
+          "bits": 4992,
+          "pre_ifft_shift": 0,
+          "error_power": 58923484.91177066,
+          "reference_power": 92138096388
+        },
+        {
+          "generation": 63,
+          "bit_errors": 0,
+          "bits": 5120,
+          "pre_ifft_shift": 0,
+          "error_power": 64792904.09361601,
+          "reference_power": 96648239800
+        },
+        {
+          "generation": 64,
+          "bit_errors": 0,
+          "bits": 5248,
+          "pre_ifft_shift": 0,
+          "error_power": 66802780.44214496,
+          "reference_power": 103467083441
+        },
+        {
+          "generation": 65,
+          "bit_errors": 0,
+          "bits": 5120,
+          "pre_ifft_shift": 0,
+          "error_power": 84278111.7289738,
+          "reference_power": 96648239800
+        },
+        {
+          "generation": 66,
+          "bit_errors": 0,
+          "bits": 5120,
+          "pre_ifft_shift": 0,
+          "error_power": 64631710.4303022,
+          "reference_power": 96648239800
+        }
+      ]
+    },
+    "initializations": 1
+  },
+  {
+    "round": 1,
+    "backend": "gpu",
+    "frames": [
+      {
+        "image": "bus.jpg",
+        "crc": "PASS",
+        "success": true,
+        "ms": 59316.39999961853
+      },
+      {
+        "image": "traffic_01.jpg",
+        "crc": "PASS",
+        "success": true,
+        "ms": 59853.199999809265
+      },
+      {
+        "image": "traffic_02.jpg",
+        "crc": "PASS",
+        "success": true,
+        "ms": 59882.699999809265
+      },
+      {
+        "image": "traffic_03.jpg",
+        "crc": "PASS",
+        "success": true,
+        "ms": 59915.89999961853
+      },
+      {
+        "image": "traffic_04.jpg",
+        "crc": "PASS",
+        "success": true,
+        "ms": 60932.89999961853
+      },
+      {
+        "image": "traffic_05.jpg",
+        "crc": "PASS",
+        "success": true,
+        "ms": 60966.099999427795
+      }
+    ],
+    "job": "live_ota_20261221T145013_46a49a",
+    "status": "complete",
+    "delivered": 6,
+    "metrics": {
+      "rms_evm_percent": 7.544294345373522,
+      "bit_errors": 0,
+      "bits": 31104,
+      "ber": 0,
+      "ber_exact_95pct_ci": [
+        0,
+        0.00011859120098598166
+      ],
+      "locked_snapshots": 18,
+      "unlocked_snapshots": 0,
+      "normalization": "One gain fitted only on first132 pilot training samples per snapshot; actual transmitted wire-payload reference power",
+      "evaluation": "All complete evaluation data symbols from locked snapshots, including CRC/format failures; 32 nibbles /128bits, padding excluded",
+      "alignment": "pilot-only; expected payload used after synchronization for evaluation, never for phase selection",
+      "scope": "Controlled repeated payload in frozen snapshots; not a continuous link BER or independent-trials confidence guarantee",
+      "records": [
+        {
+          "generation": 67,
+          "bit_errors": 0,
+          "bits": 5248,
+          "pre_ifft_shift": 0,
+          "error_power": 555701759.1409084,
+          "reference_power": 92460489326
+        },
+        {
+          "generation": 68,
+          "bit_errors": 0,
+          "bits": 5248,
+          "pre_ifft_shift": 0,
+          "error_power": 573824863.209838,
+          "reference_power": 107869721087
+        },
+        {
+          "generation": 69,
+          "bit_errors": 0,
+          "bits": 5248,
+          "pre_ifft_shift": 0,
+          "error_power": 584257054.3403981,
+          "reference_power": 92460489326
+        },
+        {
+          "generation": 70,
+          "bit_errors": 0,
+          "bits": 5120,
+          "pre_ifft_shift": 0,
+          "error_power": 541817323.4682422,
+          "reference_power": 100943496040
+        },
+        {
+          "generation": 71,
+          "bit_errors": 0,
+          "bits": 5120,
+          "pre_ifft_shift": 0,
+          "error_power": 552565944.7041306,
+          "reference_power": 103091124160
+        },
+        {
+          "generation": 72,
+          "bit_errors": 0,
+          "bits": 5120,
+          "pre_ifft_shift": 0,
+          "error_power": 569669551.7675595,
+          "reference_power": 96648239800
+        }
+      ]
+    },
+    "initializations": 1
+  },
+  {
+    "round": 2,
+    "backend": "arm",
+    "frames": [
+      {
+        "image": "bus.jpg",
+        "crc": "PASS",
+        "success": true,
+        "ms": 45735.300000190735
+      },
+      {
+        "image": "traffic_01.jpg",
+        "crc": "PASS",
+        "success": true,
+        "ms": 45757.900000572205
+      },
+      {
+        "image": "traffic_02.jpg",
+        "crc": "PASS",
+        "success": true,
+        "ms": 45791.300000190735
+      },
+      {
+        "image": "traffic_03.jpg",
+        "crc": "PASS",
+        "success": true,
+        "ms": 46810.5
+      },
+      {
+        "image": "traffic_04.jpg",
+        "crc": "PASS",
+        "success": true,
+        "ms": 46847.400000572205
+      },
+      {
+        "image": "traffic_05.jpg",
+        "crc": "PASS",
+        "success": true,
+        "ms": 46874.300000190735
+      }
+    ],
+    "job": "live_ota_20261221T145134_337342",
+    "status": "complete",
+    "delivered": 6,
+    "metrics": {
+      "rms_evm_percent": 2.4806929677157643,
+      "bit_errors": 0,
+      "bits": 31360,
+      "ber": 0,
+      "ber_exact_95pct_ci": [
+        0,
+        0.00011762316648659312
+      ],
+      "locked_snapshots": 18,
+      "unlocked_snapshots": 0,
+      "normalization": "One gain fitted only on first132 pilot training samples per snapshot; actual transmitted wire-payload reference power",
+      "evaluation": "All complete evaluation data symbols from locked snapshots, including CRC/format failures; 32 nibbles /128bits, padding excluded",
+      "alignment": "pilot-only; expected payload used after synchronization for evaluation, never for phase selection",
+      "scope": "Controlled repeated payload in frozen snapshots; not a continuous link BER or independent-trials confidence guarantee",
+      "records": [
+        {
+          "generation": 73,
+          "bit_errors": 0,
+          "bits": 5120,
+          "pre_ifft_shift": 0,
+          "error_power": 57917399.75330318,
+          "reference_power": 90205355440
+        },
+        {
+          "generation": 74,
+          "bit_errors": 0,
+          "bits": 4992,
+          "pre_ifft_shift": 0,
+          "error_power": 57227929.5954935,
+          "reference_power": 102607783473
+        },
+        {
+          "generation": 75,
+          "bit_errors": 0,
+          "bits": 5376,
+          "pre_ifft_shift": 0,
+          "error_power": 62201572.99013756,
+          "reference_power": 94715623212
+        },
+        {
+          "generation": 76,
+          "bit_errors": 0,
+          "bits": 5376,
+          "pre_ifft_shift": 0,
+          "error_power": 65744973.5756045,
+          "reference_power": 105990670842
+        },
+        {
+          "generation": 77,
+          "bit_errors": 0,
+          "bits": 5248,
+          "pre_ifft_shift": 0,
+          "error_power": 63287039.7649402,
+          "reference_power": 105668402264
+        },
+        {
+          "generation": 78,
+          "bit_errors": 0,
+          "bits": 5248,
+          "pre_ifft_shift": 0,
+          "error_power": 61775822.45133138,
+          "reference_power": 99064445795
+        }
+      ]
+    },
+    "initializations": 1
+  },
+  {
+    "round": 2,
+    "backend": "dpu",
+    "frames": [
+      {
+        "image": "bus.jpg",
+        "crc": "PASS",
+        "success": true,
+        "ms": 59796.10000038147
+      },
+      {
+        "image": "traffic_01.jpg",
+        "crc": "PASS",
+        "success": true,
+        "ms": 59832.199999809265
+      },
+      {
+        "image": "traffic_02.jpg",
+        "crc": "PASS",
+        "success": true,
+        "ms": 60345.60000038147
+      },
+      {
+        "image": "traffic_03.jpg",
+        "crc": "PASS",
+        "success": true,
+        "ms": 60378.60000038147
+      },
+      {
+        "image": "traffic_04.jpg",
+        "crc": "PASS",
+        "success": true,
+        "ms": 60411.89999961853
+      },
+      {
+        "image": "traffic_05.jpg",
+        "crc": "PASS",
+        "success": true,
+        "ms": 60928.800000190735
+      }
+    ],
+    "job": "live_ota_20261221T145239_1edd2a",
+    "status": "complete",
+    "delivered": 6,
+    "metrics": {
+      "rms_evm_percent": 6.0778270226849385,
+      "bit_errors": 0,
+      "bits": 31232,
+      "ber": 0,
+      "ber_exact_95pct_ci": [
+        0,
+        0.00011810520017618275
+      ],
+      "locked_snapshots": 18,
+      "unlocked_snapshots": 0,
+      "normalization": "One gain fitted only on first132 pilot training samples per snapshot; actual transmitted wire-payload reference power",
+      "evaluation": "All complete evaluation data symbols from locked snapshots, including CRC/format failures; 32 nibbles /128bits, padding excluded",
+      "alignment": "pilot-only; expected payload used after synchronization for evaluation, never for phase selection",
+      "scope": "Controlled repeated payload in frozen snapshots; not a continuous link BER or independent-trials confidence guarantee",
+      "records": [
+        {
+          "generation": 79,
+          "bit_errors": 0,
+          "bits": 5248,
+          "pre_ifft_shift": 0,
+          "error_power": 317512772.57782775,
+          "reference_power": 85856532857
+        },
+        {
+          "generation": 80,
+          "bit_errors": 0,
+          "bits": 5120,
+          "pre_ifft_shift": 0,
+          "error_power": 361668577.65938014,
+          "reference_power": 94500611680
+        },
+        {
+          "generation": 81,
+          "bit_errors": 0,
+          "bits": 5248,
+          "pre_ifft_shift": 0,
+          "error_power": 349559791.6924082,
+          "reference_power": 99064445795
+        },
+        {
+          "generation": 82,
+          "bit_errors": 0,
+          "bits": 5120,
+          "pre_ifft_shift": 0,
+          "error_power": 358621701.8724171,
+          "reference_power": 100943496040
+        },
+        {
+          "generation": 83,
+          "bit_errors": 0,
+          "bits": 5376,
+          "pre_ifft_shift": 0,
+          "error_power": 387529301.7795677,
+          "reference_power": 101480651790
+        },
+        {
+          "generation": 84,
+          "bit_errors": 0,
+          "bits": 5120,
+          "pre_ifft_shift": 0,
+          "error_power": 362063528.24902344,
+          "reference_power": 96648239800
+        }
+      ]
+    },
+    "initializations": 1
+  },
+  {
+    "round": 2,
+    "backend": "gpu",
+    "frames": [
+      {
+        "image": "bus.jpg",
+        "crc": "PASS",
+        "success": true,
+        "ms": 59831.099999427795
+      },
+      {
+        "image": "traffic_01.jpg",
+        "crc": "PASS",
+        "success": true,
+        "ms": 59864.39999961853
+      },
+      {
+        "image": "traffic_02.jpg",
+        "crc": "PASS",
+        "success": true,
+        "ms": 59897.800000190735
+      },
+      {
+        "image": "traffic_03.jpg",
+        "crc": "PASS",
+        "success": true,
+        "ms": 59931
+      },
+      {
+        "image": "traffic_04.jpg",
+        "crc": "PASS",
+        "success": true,
+        "ms": 60947.599999427795
+      },
+      {
+        "image": "traffic_05.jpg",
+        "crc": "PASS",
+        "success": true,
+        "ms": 60981
+      }
+    ],
+    "job": "live_ota_20261221T145359_597be0",
+    "status": "complete",
+    "delivered": 6,
+    "metrics": {
+      "rms_evm_percent": 2.5532300705753586,
+      "bit_errors": 0,
+      "bits": 31232,
+      "ber": 0,
+      "ber_exact_95pct_ci": [
+        0,
+        0.00011810520017618275
+      ],
+      "locked_snapshots": 18,
+      "unlocked_snapshots": 0,
+      "normalization": "One gain fitted only on first132 pilot training samples per snapshot; actual transmitted wire-payload reference power",
+      "evaluation": "All complete evaluation data symbols from locked snapshots, including CRC/format failures; 32 nibbles /128bits, padding excluded",
+      "alignment": "pilot-only; expected payload used after synchronization for evaluation, never for phase selection",
+      "scope": "Controlled repeated payload in frozen snapshots; not a continuous link BER or independent-trials confidence guarantee",
+      "records": [
+        {
+          "generation": 85,
+          "bit_errors": 0,
+          "bits": 4992,
+          "pre_ifft_shift": 0,
+          "error_power": 61170428.546763256,
+          "reference_power": 87950221554
+        },
+        {
+          "generation": 86,
+          "bit_errors": 0,
+          "bits": 5248,
+          "pre_ifft_shift": 0,
+          "error_power": 66892811.148726866,
+          "reference_power": 107869721087
+        },
+        {
+          "generation": 87,
+          "bit_errors": 0,
+          "bits": 5248,
+          "pre_ifft_shift": 0,
+          "error_power": 64032664.41637924,
+          "reference_power": 92460489326
+        },
+        {
+          "generation": 88,
+          "bit_errors": 0,
+          "bits": 5248,
+          "pre_ifft_shift": 0,
+          "error_power": 65678390.094028205,
+          "reference_power": 103467083441
+        },
+        {
+          "generation": 89,
+          "bit_errors": 0,
+          "bits": 5248,
+          "pre_ifft_shift": 0,
+          "error_power": 66566594.331183136,
+          "reference_power": 105668402264
+        },
+        {
+          "generation": 90,
+          "bit_errors": 0,
+          "bits": 5248,
+          "pre_ifft_shift": 0,
+          "error_power": 64503693.70864433,
+          "reference_power": 99064445795
+        }
+      ]
+    },
+    "initializations": 1
+  }
+]
