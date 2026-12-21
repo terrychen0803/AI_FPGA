@@ -159,6 +159,13 @@ def constellation(points):
             f"<path d='{ideal}' stroke='{C_FAIL}' stroke-width='90' fill='none'/></svg>")
 
 
+BLANK = {'status': 'idle', 'message': ''}
+
+
+def init_failed(s):
+    return s['status'] == 'error' and s['message'].startswith('Initialization failed')
+
+
 class Film:
     """Thumbnail strip. One style block draws every button, because widgets are slow to create on the board."""
     def __init__(self, dash, tag, count, click):
@@ -201,8 +208,10 @@ class Dashboard:
         self.bench = self.load('benchmarks.json')
         self.state, self.job, self.shown, self.shown_at, self.result_job = {}, None, None, 0., None
         self.online, self.pending, self.stopping = None, None, None
+        # Each backend keeps its latest session; the page shows the one of the selected backend.
+        self.view, self.saved, self.seats, self.charts = BLANK, {}, {}, {}
         self.build()
-        self.preview()
+        self.render(BLANK)
         self.thread = threading.Thread(target=self.loop, daemon=True)
         self.thread.start()
 
@@ -272,8 +281,8 @@ class Dashboard:
                  "<div class='tb-h1'>RFSoC Edge AI Traffic Detection over OFDM</div>"
                  "<div class='tb-sub'>YOLO26 on FPGA DPU · 16-byte detection records · 500 MHz over-the-air link</div></div></div>")
         top = W.VBox([W.HTML(brand), row(self.header, self.init_b, self.stop_h), self.message], layout=W.Layout(margin='0 0 8px 0'))
-        self.tabs = W.Tab([self.hardware_tab(), self.live_tab(), self.recorded_tab(), self.comparison_tab(), self.analysis_tab()])
-        for i, title in enumerate(('Hardware', 'Live Demo', 'Recorded OTA', 'Comparison', 'Analysis')):
+        self.tabs = W.Tab([self.hardware_tab(), self.live_tab(), self.comparison_tab(), self.analysis_tab()])
+        for i, title in enumerate(('Hardware', 'Live Demo', 'Comparison', 'Analysis')):
             self.tabs.set_title(i, title)
         self.tabs.selected_index = 1
         self.ui = W.VBox([W.HTML(CSS), top, self.tabs], layout=W.Layout(width='100%', max_width='1560px', margin='0 auto'))
@@ -347,45 +356,17 @@ class Dashboard:
         self.live_prev.on_click(lambda _: self.pick((self.shown or 0) - 1))
         self.live_next.on_click(lambda _: self.pick((-1 if self.shown is None else self.shown) + 1))
         self.to_analysis = W.Button(description='View Analysis', icon='bar-chart', layout=W.Layout(width='150px', height='32px'))
-        self.to_analysis.on_click(lambda _: setattr(self.tabs, 'selected_index', 4))
+        self.to_analysis.on_click(lambda _: setattr(self.tabs, 'selected_index', 3))
         self.film = Film(self, 'live', FILM, self.pick)
         self.start_b.on_click(self.start)
         self.stop_b.on_click(self.stop)
         self.first.observe(self.preview, names='value')
         self.follow.observe(self.follow_changed, names='value')
+        self.backend.observe(lambda _: self.switch(), names='value')
         controls = W.VBox([row(self.backend, self.first, self.count, self.start_b, self.stop_b), self.bar],
                           layout=W.Layout(border='1px solid #E5E7EB', padding='10px 14px'))
         return W.VBox([controls, grid(3, self.tx, self.rx, self.iq), row(self.live_prev, self.live_next, self.follow, self.to_analysis, self.position), self.film.ui, self.live_kpi,
                        fold('Session details', self.detail, self.raw)], layout=W.Layout(grid_gap='8px'))
-
-    def recorded_tab(self):
-        observations = {o['sequence']: o for o in self.load('observations.json')}
-        self.records = [(observations[r['sequence']], r) for r in self.load('received_records.json')]
-        summary, stats = self.load('coexist_demo_summary.json'), self.load('snapshot_decode_statistics.json')
-        self.rec_tx, self.rec_rx, self.rec_pos = W.HTML(), W.HTML(), W.HTML()
-        small = W.Layout(width='46px', height='34px')
-        previous, following = W.Button(icon='chevron-left', layout=small), W.Button(icon='chevron-right', layout=small)
-        self.rec_play = W.ToggleButton(icon='play', layout=W.Layout(width='60px', height='34px'), tooltip='Play / Pause')
-        self.rec_index = W.IntSlider(min=1, max=len(self.records), readout=False, layout=W.Layout(flex='1 1 200px'))
-        self.rec_film = Film(self, 'rec', len(self.records), lambda i: setattr(self.rec_index, 'value', i + 1))
-        step = lambda k: setattr(self.rec_index, 'value', (self.rec_index.value - 1 + k) % len(self.records) + 1)
-        self.rec_step, self.rec_at = step, 0.
-        previous.on_click(lambda _: step(-1))
-        following.on_click(lambda _: step(1))
-        self.rec_index.observe(lambda _: self.show_record(), names='value')
-        self.show_record()
-        return W.VBox([
-            W.HTML(f"<div class='tb'>{chip('RECORDED OTA', '#1D4ED8')}<span class='tb-note'>Measured on the earlier 250 MHz image with snapshot capture · "
-                   "one record per image · no RF is sent from this tab</span></div>"),
-            grid(2, self.rec_tx, self.rec_rx),
-            W.HBox([previous, self.rec_play, following, self.rec_index, self.rec_pos],
-                   layout=W.Layout(align_items='center', grid_gap='8px', border='1px solid #E5E7EB', padding='6px 12px')),
-            self.rec_film.ui,
-            W.HTML(kpis(kpi('Unique Records', f"{summary['successful_rf_records']}/{summary['records']}", '', 'received exactly', C_RX),
-                        kpi('CRC and Payload Match', f"{stats['matched_expected_records']}/{stats['attempted_data_symbols']}", '', 'repeated data symbols'),
-                        kpi('Payload EVM', f"{summary['application_evm_percent']:.2f}", '%', 'RMS'),
-                        kpi('Payload Bit Errors', summary['application_bit_errors'], '', f"of {summary['application_bits']:,} bits")))],
-            layout=W.Layout(grid_gap='8px'))
 
     def comparison_tab(self):
         m = {k: self.bench[k]['metrics'] for k in BACKENDS}
@@ -427,8 +408,6 @@ class Dashboard:
 
     def analysis_tab(self):
         self.an_head, self.an_kpi, self.an_iq, self.an_errors, self.an_objects, self.an_link = (W.HTML() for _ in range(6))
-        for w in (self.an_iq, self.an_errors, self.an_objects, self.an_link):
-            w.value = "<div class='tb tb-note'>Shown when a live batch completes.</div>"
         return W.VBox([self.an_head, self.an_kpi, grid(
             2, card('Batch Constellation', self.an_iq, 'Equalized 16-QAM payload symbols and error magnitude'),
             card('EVM per Record', self.an_errors, 'Payload EVM (%) of each transmitted record'),
@@ -437,21 +416,11 @@ class Dashboard:
 
     # ---- static views
     def preview(self, *_):
-        if self.state.get('status') in BUSY:
+        if self.view.get('job'):                    # a session is on screen; the choice applies to the next run
             return
         self.tx.value = panel('TX · YOLO26 detection', self.tx_picture(self.first.value), esc(self.first.value), C_TX)
         self.rx.value = panel('RX · Decoded from OFDM', empty('No image received yet'), 'Boxes are redrawn from the received bytes', C_RX)
         self.iq.value = panel('Received constellation', empty('No signal yet'), 'Measured 16-QAM symbols', C_IQ)
-
-    def show_record(self):
-        i = self.rec_index.value - 1
-        obs, received = self.records[i]
-        name, size = Path(obs['image']).name, self.size(obs)
-        self.rec_tx.value = panel('TX · YOLO26 detection', self.tx_picture(name, size, obs['detections']), f"{esc(name)} · {len(obs['detections'])} objects detected", C_TX)
-        self.rec_rx.value = panel('RX · Decoded from OFDM', self.rx_picture(size, [received]),
-                                  f"{esc(received['class_name'])} · {received['confidence']:.1%} · CRC {'PASS' if received['crc_pass'] else 'FAIL'} · highest-confidence object only", C_RX)
-        self.rec_pos.value = f"<div class='tb'>{i + 1} / {len(self.records)}</div>"
-        self.rec_film.show([(Path(o['image']).name, True) for o, _ in self.records], i)
 
     def show_comparison(self):
         name = self.cmp_pick.value
@@ -501,7 +470,7 @@ class Dashboard:
 
     def pick(self, i):
         with self.lock:
-            if 0 <= i < len(self.state.get('frames', [])):
+            if 0 <= i < len(self.view.get('frames', [])):
                 self.follow.value = False
                 self.show_frame(i)
 
@@ -509,7 +478,7 @@ class Dashboard:
         self.follow.description = 'Following latest' if change['new'] else 'Follow latest'
         if change['new']:
             with self.lock:
-                frames = self.state.get('frames', [])
+                frames = self.view.get('frames', [])
                 if frames:
                     self.show_frame(len(frames) - 1)
 
@@ -527,22 +496,40 @@ class Dashboard:
                 with self.lock:
                     if state is not last:
                         self.state, last = state, state
-                        self.render(state)
+                        self.store(state)
                     self.sync(state)
-                    self.advance(state)
+                    self.advance(self.view)
             except (OSError, ValueError, RuntimeError):
                 self.online = False
-                self.sync({'status': 'offline', 'message': 'Live service unavailable · recorded results still work'})
+                self.sync({'status': 'offline', 'message': 'Live service unavailable'})
             except Exception as exc:
                 self.message.value = f"<div class='tb' style='color:{C_FAIL}'>Display error: {esc(repr(exc))}</div>"
-            if self.rec_play.value and time.monotonic() - self.rec_at > 1.8:
-                self.rec_at = time.monotonic()
-                self.rec_step(1)
             self.wake.clear()
             self.wake.wait(.35 if self.pending or self.state.get('status') in BUSY or self.follow_pending() else .8)
 
+    def store(self, s):
+        """Keep the session under its backend. Initialization alone changes no session."""
+        backend, running = s.get('backend'), s['status'] in BUSY[1:]
+        if s.get('job') and backend in BACKENDS and (running or s['status'] in ('complete', 'stopped', 'error') and not init_failed(s)):
+            self.saved[backend] = s
+            if running and s['job'] != self.job:            # may have been started from another page
+                self.backend.value = backend
+                if s.get('image') in IMAGES:
+                    self.first.value = s['image']
+                if s.get('count') in (1, 6, 30):
+                    self.count.value = s['count']
+        self.switch()
+
+    def switch(self):
+        with self.lock:
+            view = self.saved.get(self.backend.value, BLANK)
+            if view is not self.view:
+                self.view = view
+                self.render(view)
+                self.sync(self.state or BLANK)
+
     def follow_pending(self):
-        return self.follow.value and (-1 if self.shown is None else self.shown) + 1 < len(self.state.get('frames', []))
+        return self.follow.value and (-1 if self.shown is None else self.shown) + 1 < len(self.view.get('frames', []))
 
     def sync(self, s):
         status, ready = s['status'], bool(s.get('hardware_ready'))
@@ -564,10 +551,11 @@ class Dashboard:
         self.start_b.disabled = busy or status == 'offline'
         for w in (self.backend, self.first, self.count):
             w.disabled = busy
-        frames = s.get('frames', [])
+        frames = self.view.get('frames', [])
         self.live_prev.disabled, self.live_next.disabled = not self.shown, (self.shown if self.shown is not None else -1) + 1 >= len(frames)
-        self.to_analysis.layout.display = None if (s.get('result') or {}).get('metrics') else 'none'
-        self.show_bar(s)
+        self.to_analysis.layout.display = None if (self.view.get('result') or {}).get('metrics') else 'none'
+        live = status in BUSY or status == 'offline' or self.pending or init_failed(s)
+        self.show_bar(s if live else dict(self.view, hardware_ready=ready))
 
     def show_bar(self, s):
         status, total = s['status'], s.get('count') or self.count.value
@@ -606,29 +594,43 @@ class Dashboard:
 
     def render(self, s):
         if s.get('job') != self.job:
-            fresh = self.job is not None or s['status'] in BUSY
-            self.job, self.shown, self.result_job, self.job_seen = s.get('job'), None, None, time.monotonic()   # board and host clocks differ
-            if s.get('image') in IMAGES:
-                self.first.value = s['image']
-            if s.get('backend') in BACKENDS:
-                self.backend.value = s['backend']
-            if s.get('count') in (1, 6, 30):
-                self.count.value = s['count']
-            self.rx.value = panel('RX · Decoded from OFDM', empty('Waiting for the OFDM link'), 'Boxes are redrawn from the received bytes', C_RX)
-            self.iq.value = panel('Received constellation', empty('No signal yet'), 'Measured 16-QAM symbols', C_IQ)
+            self.job, self.shown, self.job_seen = s.get('job'), None, time.monotonic()      # board and host clocks differ
             self.raw.value = ''
-            if not fresh and s.get('frames'):               # page opened after a finished job: go straight to its last image
-                self.show_frame(len(s['frames']) - 1)
+            if not self.job:
+                self.preview()
+            else:
+                if s.get('image') in IMAGES:
+                    self.tx.value = panel('TX · YOLO26 detection', self.tx_picture(s['image']), esc(s['image']), C_TX)
+                waiting = 'Waiting for the OFDM link' if s['status'] in BUSY else 'No image received in this session'
+                self.rx.value = panel('RX · Decoded from OFDM', empty(waiting), 'Boxes are redrawn from the received bytes', C_RX)
+                self.iq.value = panel('Received constellation', empty('No signal yet'), 'Measured 16-QAM symbols', C_IQ)
+            if s.get('frames') and s['status'] not in BUSY:     # back to a finished session: the image seen last
+                job, i = self.seats.get(s.get('backend'), (None, 0))
+                self.show_frame(i if job == self.job and i < len(s['frames']) else len(s['frames']) - 1)
         if self.shown is None and s.get('observation') and not s.get('frames'):
             self.show_tx(s['observation'], s.get('backend'))
         if s['status'] in ('error', 'stopped') and self.shown is None and not s.get('frames'):
             self.rx.value = panel('RX · Decoded from OFDM', empty('No image received in this session'), 'Boxes are redrawn from the received bytes', C_RX)
         self.live_kpi.value = self.live_kpis(s)
         self.refresh_film(s)
-        result = s.get('result')
-        if result and result.get('metrics') and self.job != self.result_job:
-            self.result_job = self.job
+        self.render_analysis(s)
+
+    def render_analysis(self, s):
+        result, views = s.get('result') or {}, (self.an_head, self.an_kpi, self.an_iq, self.an_errors, self.an_objects, self.an_link)
+        job, name = s.get('job') if result.get('metrics') else None, self.backend.value
+        if (job, name) == self.result_job:
+            return
+        self.result_job = (job, name)
+        if job is None:
+            note = f"<div class='tb tb-note'>Shown when a {BACKENDS[name]} batch completes.</div>"
+            for w, value in zip(views, ('', '', note, note, note, note)):
+                w.value = value
+        elif self.charts.get(name, (None,))[0] == job:
+            for w, value in zip(views, self.charts[name][1]):
+                w.value = value
+        else:
             self.show_analysis(s, result)
+            self.charts[name] = (job, [w.value for w in views])
 
     def refresh_film(self, s):
         frames = s.get('frames', [])
@@ -649,9 +651,10 @@ class Dashboard:
                               f"{esc(name)} · <b>{len(obs['detections'])}</b> objects · {BACKENDS.get(backend, '')}", C_TX)
 
     def show_frame(self, i):
-        f = self.state['frames'][i]
+        f = self.view['frames'][i]
         self.shown, self.shown_at = i, time.monotonic()
-        self.show_tx(f['observation'], self.state.get('backend'))
+        self.seats[self.view.get('backend')] = (self.job, i)
+        self.show_tx(f['observation'], self.view.get('backend'))
         objects = f.get('received_objects') or ([f['received']] if f.get('received') else [])
         valid, expected = [o for o in objects if o['valid']], f.get('expected', 1)
         crc = f"<b style='color:{C_RX if f['success'] else C_FAIL}'>{len(objects)}/{expected} CRC pass</b>"
@@ -661,7 +664,7 @@ class Dashboard:
                               f'{len(points)} measured symbols · red marks: ideal 16-QAM', C_IQ)
         payloads = f.get('payloads') or [f.get('payload') or '—']
         self.raw.value = f"<div class='tb'><div class='tb-note'>Received records of this image, 16 bytes each</div><div class='tb-raw'>{'<br>'.join(map(esc, payloads))}</div></div>"
-        self.refresh_film(self.state)
+        self.refresh_film(self.view)
 
     def live_kpis(self, s):
         r = s.get('result') or {}

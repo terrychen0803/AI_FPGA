@@ -6,10 +6,35 @@ from payload import decode
 from decode_ofdm import decode_snapshot
 from whitening import whiten,MODE
 
+SCAN = tuple(range(-60, 61, 12))
+SCAN_EVM_LIMIT = 10.
+
+
+def scan_window(reader):
+    """Find the FFT window after an RF start; the good span (about 64 wide) moves every time.
+
+    Uses pilots and nearest QAM points only. Returns the window and its EVM; the full
+    reference check still follows. A high EVM at the best window means this start is poor.
+    """
+    from timing_calibration import blind_score, longest_run
+    scores = {}
+    for advance in SCAN:
+        reader.set_advance(advance, True, settle=.02)
+        score = blind_score(reader.capture())
+        scores[advance] = score['dd_evm_percent'] if score['pilot_nmse'] < .1 else 999.
+    best = min(scores.values())
+    run = longest_run([x for x in SCAN if scores[x] <= max(3., 1.5*best)], 12)
+    selected = run[len(run)//2] if run else min(scores, key=scores.get)
+    reader.set_advance(selected, True, settle=.1)
+    return selected, scores[selected], scores
+
+
 def main(argv=None, emit=None):
     p=argparse.ArgumentParser(description=__doc__);p.add_argument('--runtime',required=True);p.add_argument('--observations',required=True)
     p.add_argument('--out',required=True);p.add_argument('--limit',type=int,default=100);p.add_argument('--snapshots',type=int,default=3);p.add_argument('--reuse-overlay',action='store_true',help='Reuse verified coexist bitstream, never redownload during live DPU context');p.add_argument('--fft-advance',type=int,help='Fixed -60..60 window for controlled comparisons; skips automatic calibration');p.add_argument('--mapping-only',action='store_true',help='Explicit raw mapping test, not application CRC delivery')
     p.add_argument('--hardware-lock-fd',type=int,help='Inherited lock descriptor from the board coexist controller')
+    p.add_argument('--scan-window',action='store_true',help='Find the FFT window with a quick scan after the RF start')
+    p.add_argument('--allow-restart',action='store_true',help='With --scan-window: give up at once on a poor RF start, the caller starts RF again')
     p.add_argument('--stop-file',type=Path,help='Graceful stop before the next payload; RF is closed in finally')
     p.add_argument('--reference-retries',type=int,choices=(0,1,2),default=0,help='Repeat the qualification capture with RF left on; preserve failed captures')
     p.add_argument('--live-link-gate',action='store_true',help='Live display: qualify acquisition by EVM and pilot lock, preserve reference BER; payload CRC still mandatory')
@@ -47,10 +72,19 @@ def main(argv=None, emit=None):
             log.write(json.dumps({'event':event,'monotonic_ns':time.monotonic_ns(),
                 'pid':os.getpid(),'boot_id':boot_id,**details})+'\n')
     try:
-        lab7.init(argparse.Namespace(tx_mhz=500.,rx_mhz=-500.,autotune=a.fft_advance is None,known_payload=True,reuse_loaded_overlay=a.reuse_overlay))
+        lab7.init(argparse.Namespace(tx_mhz=500.,rx_mhz=-500.,autotune=a.fft_advance is None and not a.scan_window,known_payload=True,reuse_loaded_overlay=a.reuse_overlay))
         activity('rf_initialized',reuse_overlay=a.reuse_overlay)
         state=json.loads(lab7.STATE.read_text());reader=SnapshotReader();control=MMIO(0xA0000000,0x2000)
-        if a.fft_advance is not None:
+        if a.scan_window:
+            selected,evm,scores=scan_window(reader)
+            activity('window_scan',selected=selected,dd_evm_percent=evm,scores=scores)
+            print(json.dumps({'window_scan':scores,'selected':selected}),flush=True)
+            if a.allow_restart and evm>SCAN_EVM_LIMIT:
+                raise RuntimeError(f'No qualified FFT window: poor RF start, EVM {evm:.1f}%')
+            state['fft_window_advance']=selected
+            state['window_selection']='quick_scan'
+            lab7.STATE.write_text(json.dumps(state))
+        elif a.fft_advance is not None:
             reader.set_advance(a.fft_advance,True,settle=.1)
             state['fft_window_advance']=a.fft_advance
             state['window_selection']='manual_fixed_for_controlled_comparison'

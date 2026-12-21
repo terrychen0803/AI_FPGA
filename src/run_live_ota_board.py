@@ -27,6 +27,9 @@ def emit(event, **kwargs):
     print(json.dumps({'event': event, **kwargs}), flush=True)
 
 
+RF_STARTS = 5
+
+
 def acquire_lock():
     lock = open('/tmp/lab7-sd.lock', 'a+')
     try:
@@ -61,26 +64,12 @@ class Resident:
         lab7.clocks()
         self.guard()
         # Bind only this worker to the verified overlay; no new FPGA programming.
-        self.fft_window = self.last_qualified_window()
         self.runner = None
         lab7.overlay = self.reuse_overlay
         lab7.clocks = lambda: None
-
-    def last_qualified_window(self):
-        boot = Path('/proc/sys/kernel/random/boot_id').read_text().strip()
-        history = sorted((ROOT/'results').glob('*/rf/summary.json'),
-                         key=lambda file: file.stat().st_mtime, reverse=True)
-        for path in history:
-            try:
-                proof = json.loads(path.read_text())
-                state = proof['calibration_state']
-                advance = state['fft_window_advance']
-                if (proof['all_records_received'] and proof['manifest'] == self.manifest
-                        and state['boot_id'] == boot and type(advance) is int and -60 <= advance <= 60):
-                    return advance
-            except (OSError, ValueError, KeyError):
-                continue
-        return None
+        # Checksums and address map are read once per worker; each check takes the board about 1 s.
+        verified = lab7.metadata()
+        lab7.metadata = lambda: verified
 
     def prepare_dpu(self):
         if self.runner and self.runner.poll() is None:
@@ -245,9 +234,6 @@ def run_job(args, resident, lock):
         if len(tx) != len(expected) or any(t[key] != r[key] for t,r in zip(tx,expected) for key in ('sequence','payload_hex')):
             raise RuntimeError('RF record is not the fresh inference result')
         emit('rf', message='Calibrating and transmitting the detected metadata')
-        window_args = []
-        if resident.fft_window is not None:
-            window_args = ['--fft-advance', str(resident.fft_window)]
         from run_payload_rf import main as transmit
         batch_args = ['--batch-dma'] if json.loads((RUNTIME/'features.json').read_text()).get('batch_dma') else []
         protocol = sys.stdout
@@ -255,32 +241,31 @@ def run_job(args, resident, lock):
         def progress(event, **data):
             print(json.dumps(dict(event=event, **data)), file=protocol, flush=True)
 
-        def rf_session(retries):
+        def rf_session(last):
             transmit(['--runtime', str(RUNTIME), '--observations', str(prepared),
                       '--out', str(out / 'rf'), '--limit', str(len(expected)), '--snapshots', '3',
                       '--reuse-overlay', '--hardware-lock-fd', str(lock.fileno()),
-                      '--stop-file', str(out / 'cancel'), '--reference-retries', str(retries),
+                      '--stop-file', str(out / 'cancel'), '--reference-retries', '1' if last else '0',
                       '--reference-snapshots', str(args.reference_snapshots),
-                      '--live-link-gate', '--capture-until-match', *window_args, *batch_args], emit=progress)
+                      '--live-link-gate', '--capture-until-match', '--scan-window',
+                      *([] if last else ['--allow-restart']), *batch_args], emit=progress)
 
-        # Link quality is fixed when the converters start. If the reference signal fails, a new
-        # RF start is quicker than a full FFT-window calibration, which is kept for the last try.
+        # Link quality is fixed when the converters start. A poor start is dropped after the quick
+        # window scan; the full FFT-window calibration is kept for the last try.
         with (out / 'rf.log').open('w') as log, contextlib.redirect_stdout(log):
-            for restart, retries in enumerate((1, 1, 2)):
+            for restart in range(RF_STARTS):
                 report['rf_restarts'] = restart
                 try:
-                    rf_session(retries)
+                    rf_session(restart == RF_STARTS - 1)
                     break
                 except RuntimeError as exc:
                     reference_failed = str(exc).startswith(('No qualified FFT window', 'Reference PHY gate failed'))
-                    if not reference_failed or restart == 2 or (out / 'cancel').exists():
+                    if not reference_failed or restart == RF_STARTS - 1 or (out / 'cancel').exists():
                         raise
                     if guard(f'restart_guard_{restart + 1}.log')['dac_states'] != [0, 0, 0, 0]:
                         raise RuntimeError('DAC still on after a failed RF start') from exc
                     (out / 'rf').rename(out / f'rf_failed_{restart + 1:02d}')
         rf = json.loads((out / 'rf/summary.json').read_text())
-        if rf.get('all_records_received'):
-            resident.fft_window = rf['calibration_state']['fft_window_advance']
         report['stopped'] = rf.get('stopped', False)
         report['completed'] = rf['all_records_received'] or report['stopped']
         emit('processing', message='Decoding verified RF capture')
